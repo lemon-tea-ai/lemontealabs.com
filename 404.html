@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe890">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Page not found — Lemon Tea Labs</title>
+<base href="/">
+<script>
+  // A file opened directly uses its own directory. Hosted 404s resolve at the root.
+  if (location.protocol === 'file:') document.querySelector('base').remove();
+</script>
+<link rel="icon" type="image/png" href="B1-01.png">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="missing" data-zh-title="页面未找到 — Lemon Tea Labs">
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html" data-home=""><img src="B1-01.png" width="54" height="54" alt="">Lemon Tea Labs</a>
+      <a href="index.html#apps" data-home="#apps"><span lang="en">Apps</span><span lang="zh-Hans">应用</span></a>
+      <a href="index.html#guides" data-home="#guides"><span lang="en">Guides</span><span lang="zh-Hans">教程</span></a>
+      <button type="button" id="language" aria-label="切换到中文" hidden>中文</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap hero">
+  <div>
+    <h1><span lang="en">This page is <br><em>on a tea break.</em></span><span lang="zh-Hans">这个页面<br><em>喝茶去了。</em></span></h1>
+    <p><span lang="en">404 · Page not found</span><span lang="zh-Hans">404 · 找不到这个页面</span></p>
+    <a class="explore" href="index.html" data-home=""><svg class="arr" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span lang="en">Back home</span><span lang="zh-Hans">回到首页</span></a>
+  </div>
+  <span class="lemon tea" aria-hidden="true"></span>
+</main>
+<script src="lab.js"></script>
+</body>
+</html>
