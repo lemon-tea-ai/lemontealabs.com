@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Explore nine independent apps from Lemon Tea Labs for photos, voice recording, journaling, study and play on iPhone and Apple Watch.">
+<meta name="description" content="Lemon Tea Labs is an independent creative lab. We build whatever we're curious about. Powered by AI and lemon tea.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lemon Tea Labs">
 <meta property="og:title" content="Lemon Tea Labs — We sip lemon tea and build things.">
 <meta property="og:url" content="https://lemontealabs.com/">
-<meta property="og:description" content="Explore nine independent apps from Lemon Tea Labs for photos, voice recording, journaling, study and play on iPhone and Apple Watch.">
+<meta property="og:description" content="Lemon Tea Labs is an independent creative lab. We build whatever we're curious about. Powered by AI and lemon tea.">
 <meta property="og:image" content="https://lemontealabs.com/share.png?v=mark1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A lemon in square glasses holds a hot cup of tea and stacks two blocks. We sip lemon tea and build things.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lemon Tea Labs — We sip lemon tea and build things.">
-<meta name="twitter:description" content="Explore nine independent apps from Lemon Tea Labs for photos, voice recording, journaling, study and play on iPhone and Apple Watch.">
+<meta name="twitter:description" content="Lemon Tea Labs is an independent creative lab. We build whatever we're curious about. Powered by AI and lemon tea.">
 <meta name="twitter:image" content="https://lemontealabs.com/share.png?v=mark1">
 <meta name="twitter:image:alt" content="A lemon in square glasses holds a hot cup of tea and stacks two blocks. We sip lemon tea and build things.">
 <title>Lemon Tea Labs — We sip lemon tea and build things.</title>
@@ -25,6 +25,15 @@
 <link rel="icon" type="image/png" href="lemon-mark.png">
 <link rel="stylesheet" href="lab.css?v=mark1">
 <link rel="stylesheet" href="directory.css">
+<style>
+  #about { display:grid; grid-template-columns:1fr 2fr; gap:24px; padding:clamp(38px,5vw,64px) 0; border-bottom:1px solid #494a49; align-items:start }
+  #about p { font-size:clamp(17px,1.9vw,23px); line-height:1.5; max-width:58ch; text-wrap:pretty }
+  #about p+p { margin-top:.75em }
+  #about p:last-child { font-family:var(--serif); font-style:italic }
+  @media(max-width:760px) { #about { grid-template-columns:1fr; gap:16px } }
+  @media(max-width:560px) { nav { gap:2.5vw } nav .brand { font-size:4.5vw } }
+  @media(max-width:359px) { nav a[href="#about"] { display:none } }
+</style>
 </head>
 <body id="top" data-zh-title="Lemon Tea Labs — 喝着柠檬茶，动手做点东西。">
 <header>
@@ -33,6 +42,7 @@
       <a class="brand" href="#top"><img src="lemon-mark.png" width="54" height="54" alt="">Lemon Tea Labs</a>
       <a href="#apps"><span lang="en">Apps</span><span lang="zh-Hans">应用</span></a>
       <a href="#guides"><span lang="en">Guides</span><span lang="zh-Hans">教程</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="zh-Hans">关于</span></a>
       <button type="button" id="language" aria-label="切换到中文" hidden>中文</button>
     </nav>
     <div class="hero">
@@ -111,6 +121,21 @@
     <a href="https://lemon-tea-ai.github.io/soundmory-lite-support/watch-guide.html" id="lite" target="_blank" rel="noopener noreferrer"><span lang="en">How to mark audio on Apple Watch and replay it on iPhone</span><span lang="zh-Hans">在 Apple Watch 上标记，如何用 iPhone 回听？</span><svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="https://lemon-tea-ai.github.io/camera4-legal/save-original-photo.html" target="_blank" rel="noopener noreferrer"><span lang="en">How to save both the original and the retro photo</span><span lang="zh-Hans">怎样同时保留原片和复古照片？</span><svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="https://lemon-tea-ai.github.io/momo-pour/" target="_blank" rel="noopener noreferrer"><span lang="en">How to pour a foam cat in Momo Pour</span><span lang="zh-Hans">在 Momo Pour 里，怎样拉出一只小猫？</span><svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title"><span lang="en">About us</span><span lang="zh-Hans">关于我们</span></h2>
+    <div lang="en">
+      <p>Lemon Tea Labs is an independent creative lab.</p>
+      <p>We started with iPhone apps. Tomorrow, it might be an AI model, a developer tool, a piece of hardware, or something we haven't imagined yet.</p>
+      <p>We follow our curiosity, experiment with AI, and build things we'd love to see in the world.</p>
+      <p>Usually over a cup of lemon tea.</p>
+    </div>
+    <div lang="zh-Hans">
+      <p>Lemon Tea Labs 是一家独立创意实验室。</p>
+      <p>我们从 iPhone 应用起步。下一个作品，可能是一个 AI 模型、一款开发工具、一款硬件，也可能是个我们还没想到的东西。</p>
+      <p>好奇心带着我们做各种实验。借助 AI，我们把那些「要是有这个就好了」的想法变成现实。</p>
+      <p>手边通常还有一杯柠檬茶。</p>
+    </div>
   </section>
 </main>
 <footer class="wrap"><span>© Lemon Tea Labs</span><a href="#top"><span lang="en">Back to top</span><span lang="zh-Hans">回到顶部</span><svg class="arr up" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 13l8 8 8-8"/></svg></a></footer>
