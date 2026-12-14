@@ -11,16 +11,14 @@ header .wrap, .missing .hero { width:min(86.4%,1094px) }
 nav,.head,footer,nav a,.explore,#guides a,#list a,footer a,#filters { display:flex; align-items:center }
 nav { min-height:clamp(68px,6.3vw,83px); gap:clamp(22px,3.2vw,42px); font-size:clamp(17px,2vw,24px); font-weight:550 }
 nav :is(a,button),#filters button,footer a { min-height:44px }
-.brand img { width:clamp(38px,4.9vw,60px); height:auto; flex:none; border-radius:50% }
-.brand { margin-right:auto; gap:.24em; white-space:nowrap; font-size:clamp(26px,3.3vw,41px); letter-spacing:-.035em; font-weight:850; -webkit-text-stroke:.035em }
+.brand img { width:clamp(39px,4.9vw,60px); height:auto; flex:none; mix-blend-mode:multiply; filter:contrast(1.07) }
+.brand { margin-right:auto; gap:.3em; white-space:nowrap; font-size:clamp(26px,3.3vw,41px); letter-spacing:-.035em; font-weight:850; -webkit-text-stroke:.035em }
 .hero { display:grid; grid-template-columns:57% 43%; align-items:center; padding-bottom:1.1%; position:relative }
 .hero>div { padding-block:2% 5%; min-width:0 }
 h1,h2 { font-family:var(--serif); font-weight:700; letter-spacing:-.055em; line-height:1; text-wrap:nowrap }
 h1 { font-family:"Times New Roman","Songti SC",serif; font-size:min(6.9vw,87px); line-height:.975; letter-spacing:-.044em }
 h1 em { letter-spacing:-.043em }
-.lemon { display:block; width:min(100%,435px); aspect-ratio:1; margin:5px 0 14px auto; background:url("lemons.png") no-repeat; background-size:200% 200%; mix-blend-mode:multiply; filter:contrast(1.055) }
-.sketch { background-position:right top }
-.tea { background-position:left bottom; clip-path:inset(0 1.5% 0 0) }
+.lemon { display:block; width:min(100%,418px); height:auto; aspect-ratio:1; margin:5px 0 14px auto; mix-blend-mode:multiply; filter:contrast(1.07) }
 .missing { background:var(--paper); min-height:100svh }
 .missing .hero { padding-top:clamp(48px,12vh,130px) }
 .missing .hero p { font-size:clamp(16px,1.8vw,22px); margin:1.1em 0 0; color:var(--muted) }
@@ -69,12 +67,12 @@ html[lang=zh-Hans] #list p { font-size:min(1.6vw,19px);line-height:1.5 }
   .wrap,header .wrap,.missing .hero { width:89% }
   nav { gap:3.6vw; min-height:64px; font-size:clamp(14px,3.8vw,17px); letter-spacing:-.02em }
   .brand { font-size:clamp(16px,5.05vw,27px) }
-  .brand img { width:clamp(30px,9vw,43px) }
+  .brand img { width:clamp(28px,8vw,42px) }
   .hero { grid-template-columns:1fr; text-align:center; justify-items:center; padding:17px 0 20px }
   .hero>div { display:contents }
   h1 { font-size:min(12.3vw,66px); line-height:.96; letter-spacing:-.047em }
   html[lang=zh-Hans] h1 { font-size:min(11.2vw,58px); line-height:1.07 }
-  .lemon { order:1; width:min(54vw,233px); margin:11px auto 7px }
+  .lemon { order:1; width:min(54vw,228px); margin:11px auto 7px }
   .explore { order:2; font-size:17px; margin:0 0 7px; min-height:45px; padding-inline:1.35em }
   .missing .hero { padding-top:clamp(15px,6vh,55px) }
   .missing .hero p { margin-top:.7em }
