@@ -1,0 +1,25 @@
+#list li { position:relative; display:grid; grid-template-columns:30% minmax(0,1fr); column-gap:5.5%; align-content:start }
+#list li img { width:100%; grid-row:1/3 }
+#list li h3 a { display:inline-flex; align-items:center; gap:.18em; height:auto; letter-spacing:inherit }
+#list h3 a::after { content:""; position:absolute; inset:0; border-radius:14px }
+#list .direct { position:relative; grid-column:2; height:auto; justify-self:start; align-items:center; gap:0; min-height:38px; font-weight:600; font-size:clamp(15px,1.36vw,17px); letter-spacing:-.015em }
+#list .direct .arr { margin-left:.28em }
+#list .forward { margin:0 }
+#list li:has(h3 a:hover) img { transform:translateY(-3px) }
+#list h3 a:hover .forward { transform:translateX(3px) }
+#list li a:hover { color:#215738 }
+#list .direct:hover { text-decoration:underline; text-underline-offset:.2em }
+#list li p { font-size:min(1.65vw,20px); line-height:1.32 }
+#list { row-gap:clamp(23px,2.6vw,35px) }
+@media(max-width:950px) {
+  #list li { grid-template-columns:clamp(68px,10vw,90px) minmax(0,1fr) }
+  #list li p { font-size:clamp(16px,2vw,18px) }
+}
+@media(max-width:680px) {
+  #list li { grid-template-columns:72px minmax(0,1fr); column-gap:17px }
+  #list .direct { min-height:44px }
+  #list { row-gap:16px }
+}
+@media(min-width:681px) {
+  #list li { grid-template-rows:1fr auto; align-items:start }
+}

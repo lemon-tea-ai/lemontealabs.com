@@ -25,6 +25,9 @@
     if (filters) {
       filters.setAttribute('aria-label', zh ? '按类别筛选应用' : 'Filter apps');
       lite.href = zh ? liteEN.replace('watch-guide.html','watch-guide-zh.html') : liteEN;
+      document.querySelectorAll('[data-product]').forEach(a => {
+        a.href = (zh ? '/zh/' : '/') + a.dataset.product + '/';
+      });
       syncCount();
       filters.hidden = false;
     }
