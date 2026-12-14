@@ -1,12 +1,12 @@
 * { box-sizing:border-box }
-:root { --yellow:#ffe890; --ink:#0e0e0b; --muted:#36383c; --page:#fffefb; --serif:Georgia,"Times New Roman","Songti SC",serif; --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif; color:var(--ink); background:var(--page); font-family:var(--sans); scroll-behavior:smooth }
+:root { --paper:#f5f1e8; --ink:#0e0e0b; --muted:#36383c; --page:#fffefb; --serif:Georgia,"Times New Roman","Songti SC",serif; --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif; color:var(--ink); background:var(--page); font-family:var(--sans); scroll-behavior:smooth }
 [hidden],html[lang=en] [lang=zh-Hans],html[lang=zh-Hans] [lang=en] { display:none!important }
 body,ul,h1,h2,h3,p { margin:0 }
 a,button { color:inherit; font:inherit; text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:#ffd83566 }
 button { border:0; cursor:pointer; background:none; padding:0 }
 :focus-visible { outline:3px solid #186353; outline-offset:5px; border-radius:5px }
 .wrap { width:min(88.4%,1120px); margin:0 auto }
-header { background:var(--yellow) }
+header { background:var(--paper) }
 header .wrap, .missing .hero { width:min(86.4%,1094px) }
 nav,.head,footer,nav a,.explore,#guides a,#list a,footer a,#filters { display:flex; align-items:center }
 nav { min-height:clamp(68px,6.3vw,83px); gap:clamp(22px,3.2vw,42px); font-size:clamp(17px,2vw,24px); font-weight:550 }
@@ -21,7 +21,7 @@ h1 em { letter-spacing:-.043em }
 .lemon { display:block; width:min(100%,435px); aspect-ratio:1; margin:5px 0 14px auto; background:url("lemons.png") no-repeat; background-size:200% 200%; mix-blend-mode:multiply; filter:contrast(1.055) }
 .sketch { background-position:right top }
 .tea { background-position:left bottom; clip-path:inset(0 1.5% 0 0) }
-.missing { background:var(--yellow); min-height:100svh }
+.missing { background:var(--paper); min-height:100svh }
 .missing .hero { padding-top:clamp(48px,12vh,130px) }
 .missing .hero p { font-size:clamp(16px,1.8vw,22px); margin:1.1em 0 0; color:var(--muted) }
 .missing .explore { padding-inline:1.18em 1.4em; margin-top:1.3em }
