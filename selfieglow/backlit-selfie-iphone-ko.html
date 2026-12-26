@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>역광에서 iPhone으로 얼굴이 밝게 나오도록 셀피 찍기 | SelfieGlow</title>
+  <meta name="description" content="한쪽 어깨 위로 밝은 창이 보이도록 구도를 잡으세요. iPhone 화면의 빛으로 눈 밑 그림자를 부드럽게 만들 수 있어요.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ko.html">
+  <link rel="alternate" hreflang="en" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-zh.html">
+  <link rel="alternate" hreflang="es" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-es.html">
+  <link rel="alternate" hreflang="fr" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-fr.html">
+  <link rel="alternate" hreflang="ja" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ja.html">
+  <link rel="alternate" hreflang="ko" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ko.html">
+  <link rel="alternate" hreflang="ar" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://lemontealabs.com/selfieglow/backlit-selfie-iphone.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="역광에서 iPhone으로 얼굴이 밝게 나오도록 셀피 찍기">
+  <meta property="og:description" content="한쪽 어깨 위로 밝은 창이 보이도록 구도를 잡으세요. iPhone 화면의 빛으로 눈 밑 그림자를 부드럽게 만들 수 있어요.">
+  <meta property="og:url" content="https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ko.html">
+  <meta property="og:image" content="https://lemontealabs.com/selfieglow/icon.png">
+  <meta property="og:image:alt" content="SelfieGlow">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .article main { width: min(88%, 68rem); padding-block: 1.2rem 3.6rem }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; margin-block: .5rem 3rem }
+    .intro h1 { font-size: clamp(2.5rem, 4.6vw, 3.7rem); line-height: 1.055; letter-spacing: -.042em }
+    .intro .lead { margin: 1.25rem 0 1.5rem; font-size: 1.22rem; max-width: 38ch }
+    .intro .download { font-size: 1.04rem; line-height: 1.25; min-height: 3.4rem }
+    .download svg { flex: none }
+    .plan { container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem .5rem; align-items: stretch }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    .plan label { display: flex; align-items: center; justify-content: center; text-align: center; padding: .55rem; border: 1px solid #76737a; border-radius: 2rem; min-height: 2.75rem; font-size: 1rem; font-weight: 640; line-height: 1.25; cursor: pointer }
+    .plan input:checked + label { color: #fff; background: #19191d; border-color: #19191d }
+    .plan input:checked + label::before { content: ""; flex: none; width: .34rem; height: .65rem; transform: rotate(42deg) translateY(-.1rem); border: solid currentColor; border-width: 0 .13rem .13rem 0; margin-inline-end: .65rem }
+    .plan input:focus-visible + label { outline: 3px solid #5b48ce; outline-offset: .18rem }
+    .plan .room { width: 100%; height: auto; grid-column: 1 / -1; grid-row: 1; display: block; border-radius: 1.4rem }
+    .plan p { grid-column: 1 / -1; margin: 0; font-size: 1.04rem; line-height: 1.45 }
+    #keep:checked ~ .room .turn, #keep:checked ~ .turn,
+    #turn:checked ~ .room .keep, #turn:checked ~ .keep { display: none }
+    .steps { max-width: 40rem; margin-inline: auto; border-top: 1px solid #19191d30 }
+    .steps h2 { line-height: 1.2; letter-spacing: -.025em }
+    .help { margin-block: 2rem; border-bottom: 1px solid #19191d35 }
+    details { border-top: 1px solid #19191d35 }
+    summary { padding-block: 1rem; cursor: pointer; font-weight: 650 }
+    .mast > a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem }
+    @media (max-width: 56rem) {
+      .article main { max-width: 40rem; padding-top: .35rem }
+      .intro { display: block; margin-bottom: 0 }
+      .intro h1 { font-size: clamp(2rem, 9vw, 3.5rem); max-width: 20ch }
+      .intro .lead { font-size: 1.13rem; margin: 1rem 0 1.25rem }
+      .plan { margin-top: 1.6rem }
+      .plan .room { border-radius: 1rem }
+      .steps { border-top: none }
+      .steps h2 { margin-top: 1.6rem }
+    }
+    @media (max-width: 29rem) {
+      .mast { gap: .65rem }
+      .intro .download { width: 100%; font-size: 1rem; padding-inline: .7rem; gap: .45rem }
+      .plan label { padding-inline: .45rem; font-size: .94rem }
+    }
+    @media (max-width: 22rem) {
+      .intro .download { font-size: .9375rem }
+      .plan label { padding-inline: .25rem; font-size: .875rem }
+      .plan input:checked + label::before { margin-inline-end: .42rem }
+    }
+    @container (max-width: 17rem) {
+      .plan label { grid-column: 1 / -1 }
+    }
+    @media (forced-colors: active) {
+      .plan input:checked + label { outline: 2px solid Highlight }
+      .plan input:focus-visible + label { outline: 3px dashed Highlight }
+      .room { forced-color-adjust: none }
+    }
+  </style>
+  <link rel="stylesheet" href="languages.css">
+</head>
+<body class="article">
+  <header class="mast">
+    <a class="brand" href="index-ko.html" dir="ltr"><img src="icon.png" alt="" width="44" height="44">SelfieGlow</a>
+    <a href="low-light-ko.html">어두운 곳에서 촬영</a>
+    <details class="languages">
+      <summary aria-label="언어 · 한국어"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M2.5 12h19"/></svg>한국어</summary>
+      <nav aria-label="언어"><a href="backlit-selfie-iphone.html" lang="en" hreflang="en" dir="ltr">English</a><a href="backlit-selfie-iphone-zh.html" lang="zh-Hans" hreflang="zh-Hans" dir="ltr">简体中文</a><a href="backlit-selfie-iphone-es.html" lang="es" hreflang="es" dir="ltr">Español</a><a href="backlit-selfie-iphone-fr.html" lang="fr" hreflang="fr" dir="ltr">Français</a><a href="backlit-selfie-iphone-ja.html" lang="ja" hreflang="ja" dir="ltr">日本語</a><a href="backlit-selfie-iphone-ko.html" lang="ko" hreflang="ko" dir="ltr" aria-current="page">한국어</a><a href="backlit-selfie-iphone-ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></nav>
+    </details>
+  </header>
+  <main>
+    <article><div class="intro"><div><h1 id="heading">역광에서 iPhone으로 얼굴이 밝게 나오도록 셀피 찍기</h1><p class="lead">한쪽 어깨 위로 밝은 창이 보이도록 구도를 잡으세요. iPhone 화면의 빛으로 눈 밑 그림자를 부드럽게 만들 수 있어요.</p><a class="download" href="https://apps.apple.com/app/apple-store/id6739154544?pt=127458887&amp;ct=sgGuideWeb&amp;mt=8" rel="noreferrer">App Store에서 SelfieGlow 받기 <span aria-hidden="true">↗</span></a></div><fieldset class="plan">
+        <legend class="visually-hidden">창에 대한 위치 선택</legend>
+        <input class="visually-hidden" id="keep" name="position" type="radio" aria-describedby="keep-tip" checked>
+        <label for="keep">풍경 담기</label>
+        <input class="visually-hidden" id="turn" name="position" type="radio" aria-describedby="turn-tip">
+        <label for="turn">창문 바라보기</label>
+        <svg class="room" aria-hidden="true" viewBox="0 0 640 336" width="640" height="336" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wall" x2="1" y2="1">
+                <stop stop-color="#fff5df"/><stop offset="1" stop-color="#ffddc5"/>
+              </linearGradient>
+              <linearGradient id="sun">
+                <stop stop-color="#ffcc6a" stop-opacity=".87"/><stop offset="1" stop-color="#ffc661" stop-opacity=".08"/>
+              </linearGradient>
+              <linearGradient id="fill">
+                <stop stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="white"/>
+              </linearGradient>
+              <g id="window">
+                <path d="M55 58V261" stroke="#ae7556" stroke-width="4"/>
+                <rect x="41" y="76" width="30" height="160" rx="7" fill="#fff"/>
+                <path d="M57 85V147M57 165V227" stroke="#6ba5b8" stroke-width="9"/>
+                <path d="M42 156H70M91 157H141M91 121 124 110M91 192 124 203" stroke="#b96236" stroke-width="4"/>
+              </g>
+              <g id="person" fill="#ffbd92">
+                <path fill="#ad6043" opacity=".16" stroke="none" d="M-60 12Q-62-78-10-78Q32-83 26 12T-12 102Q-53 101-60 12Z"/>
+                <path fill="#9884cc" d="M16-31Q29-85-11-88Q-54-88-57-2Q-56 86-15 88Q28 88 16 31Z"/>
+                <path fill="#cdb8ff" d="M-34-77Q-17-58-32-45M-34 77Q-17 58-32 45"/>
+                <path d="M34-34Q47-24 48-10L57-5Q64 2 56 6L48 10Q43 45 10 46L-26 29V-29Z"/>
+                <circle cx="9" cy="-45" r="10"/><circle cx="9" cy="45" r="10"/>
+                <path fill="#483139" d="M-50 11C-56-31-24-57 6-45Q23-40 30-24Q23-16 14-15Q32-12 37-2Q36 23 12 34Q7 48-8 44Q-42 45-50 11Z"/>
+                <path d="M-32-7Q-22-27-7-25M-27 10Q-19 27 0 26" fill="none" stroke="#845d58" stroke-width="4"/>
+              </g>
+              <g id="phone">
+                <path stroke="none" fill="url(#fill)" d="M-8-36-119-68V68L-8 36Z"/>
+                <path d="M-37 0H-72M-31-20-53-28M-31 20-53 28" stroke="#ae5735" stroke-width="4"/>
+                <rect x="-9" y="-49" width="19" height="98" rx="8" fill="#95909e"/>
+                <path d="M-8-41V41" stroke="white" stroke-width="5"/>
+                <path d="M-12-39V39M9-31H13V-15H9" fill="#95909e" stroke-width="3"/>
+              </g>
+            </defs>
+            <rect width="640" height="336" fill="url(#wall)"/>
+            <g fill="none" stroke="#382932" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <g class="keep">
+                <path d="M70 27 454 13 478 167 70 155Z" stroke="none" fill="url(#sun)"/>
+                <use href="#window" transform="translate(0 -34) scale(1 .8)"/>
+                <path d="M146 69 460 158" stroke="#8a4623" stroke-width="4" stroke-dasharray="7 10"/>
+                <use href="#phone" transform="translate(512 182)"/>
+                <use href="#person" transform="translate(320 182)"/>
+              </g>
+              <g class="turn">
+                <path d="M70 78 460 35 490 254 70 232Z" stroke="none" fill="url(#sun)"/>
+                <use href="#window"/>
+                <use href="#phone" transform="translate(260 167) scale(-1 1)"/>
+                <use href="#person" transform="translate(452 167) scale(-1 1)"/>
+                <path d="M164 126H209M164 167H209M164 208H209" stroke="#b96236" stroke-width="4"/>
+              </g>
+            </g>
+            <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" font-weight="680" text-anchor="middle" fill="#382932">
+              <text x="105" y="305">창문</text>
+              <g class="keep"><text x="320" y="305">나</text><text x="512" y="305">iPhone</text></g>
+              <g class="turn"><text x="260" y="305">iPhone</text><text x="452" y="305">나</text></g>
+            </g>
+          </svg>
+        <p class="keep" id="keep-tip">창틀 가장자리 바로 옆에 서세요. 화면을 얼굴로 향한 채 어깨 옆에 풍경이 조금 보일 때까지 몸을 돌리세요.</p>
+        <p class="turn" id="turn-tip">창을 바라보고 얼굴과 창 사이에 휴대폰을 드세요. 먼저 화면 밝기를 낮추고 창에서 들어오는 빛이 양 볼에 닿게 하세요.</p>
+      </fieldset></div>
+<div class="steps"><details class="glossary"><summary>앱이 영어로 표시되나요? 버튼 이름 비교하기</summary><table aria-label="앱이 영어로 표시되나요? 버튼 이름 비교하기"><tbody><tr><th scope="row"><bdi>퓨어 화이트</bdi></th><td lang="en" dir="ltr">Pure White</td></tr><tr><th scope="row"><bdi>카메라 열기</bdi></th><td lang="en" dir="ltr">Open camera</td></tr><tr><th scope="row"><bdi>밝기</bdi></th><td lang="en" dir="ltr">Brightness</td></tr><tr><th scope="row"><bdi>사진 찍기</bdi></th><td lang="en" dir="ltr">Take photo</td></tr><tr><th scope="row"><bdi>사진</bdi></th><td lang="en" dir="ltr">Photo</td></tr><tr><th scope="row"><bdi>사진 앱에 저장됨</bdi></th><td lang="en" dir="ltr">Saved to Photos</td></tr><tr><th scope="row"><bdi>동영상</bdi></th><td lang="en" dir="ltr">Video</td></tr><tr><th scope="row"><bdi>부메랑</bdi></th><td lang="en" dir="ltr">Boomerang</td></tr><tr><th scope="row"><bdi>구매 복원</bdi></th><td lang="en" dir="ltr">Restore</td></tr></tbody></table></details>
+<h2>1. 창밖 디테일을 살리세요</h2>
+<p>창 전체가 하얗게 보이면 얇은 커튼을 치거나 옆으로 움직여 가장 밝은 부분을 벽으로 가리세요. 화면은 가까운 얼굴을 비출 수 있지만 하얗게 날아간 하늘의 디테일을 복구할 수는 없어요.</p>
+<h2>2. 화면으로 빛을 조금 더하세요</h2>
+<p>SelfieGlow에서 <strong><bdi>퓨어 화이트</bdi></strong>를 고르세요. <strong><bdi>카메라 열기</bdi></strong> 또는 화면의 카메라 아이콘을 누르고 요청이 표시되면 카메라 접근을 허용하세요.</p>
+<p>작은 미리보기 주변의 화면이 얼굴을 비추게 하세요. 미리보기가 화면을 가득 채우면 한 번 탭하세요.</p>
+<p>처음 보이는 조명 세 가지 아래에 있는 슬라이더를 사용하세요. 전체 카메라에서는 위쪽의 해 아이콘을 누르면 <strong><bdi>밝기</bdi></strong>가 보입니다. 중간 정도에서 시작하고 휴대폰은 눈높이에 드세요.</p>
+<h2>3. 사진 두 장을 비교하세요</h2>
+<p><strong><bdi>사진 찍기</bdi></strong>를 누르거나 <strong><bdi>사진</bdi></strong> 모드에서 둥근 셔터를 누르세요. 요청이 표시되면 사진 앱에 추가하도록 허용하고 <strong><bdi>사진 앱에 저장됨</bdi></strong>이 나타날 때까지 기다리세요.</p>
+<p>창틀이 같은 위치에 보이게 유지하세요. 해 아이콘을 눌러 밝기를 조금 올리고 조절 패널을 닫은 다음 한 장 더 찍으세요. 화면 밝기를 같게 맞추고 사진 앱에서 두 장을 비교하세요.</p>
+<p>눈 밑과 광대뼈 주변을 살펴보세요. 그림자가 부드러워지고 피부 결이 보인다면 그 밝기를 유지하세요. 볼이 납작해 보이거나 번들거리면 처음 밝기 쪽으로 조금 낮추세요.</p>
+<h2>4. 같은 빛으로 부메랑을 찍어 보세요</h2>
+<p><strong><bdi>사진</bdi></strong>과 <strong><bdi>동영상</bdi></strong> 사이의 <strong><bdi>부메랑</bdi></strong>을 선택하세요. 휴대폰을 고정하고 둥근 셔터를 누른 뒤 1초 동안 창 쪽으로 고개를 살짝 돌리세요. 원이 찰 때까지 그대로 계세요. SelfieGlow가 되돌아오는 동작을 추가하고 소리 없는 동영상을 사진 앱에 저장합니다.</p>
+<p>사진과 1초 촬영은 무료예요. 잠긴 타이머는 누르지 않아도 됩니다. <a href="boomerang-on-iphone-ko.html">컵을 들어 올리는 동작이 세 번 반복되는 영상도 만들어 보세요.</a></p>
+<div class="help">
+<details><summary>화면이 이미 가장 밝다면?</summary><p>휴대폰을 조금 더 가까이 가져오세요. 원하는 풍경이 잘리면 창 가장자리로 이동하거나 창을 바라보세요. 햇빛이 강할 때는 화면의 빛이 멀리 닿지 않습니다.</p></details>
+<details><summary>얼굴이 파랗거나 주황색으로 보이는 이유는 뭔가요?</summary><p>햇빛과 실내 조명이 양 볼을 서로 다른 색으로 비출 수 있어요. 실내 조명을 끄고 한 장 찍어 보세요. 그래도 화면 전체가 너무 푸르거나 노랗다면 <a href="low-light-ko.html">무료 조명 세 가지를 비교해 보세요.</a></p></details>
+<details><summary>이미 찍은 셀피도 밝게 만들 수 있나요?</summary><p>SelfieGlow는 촬영 중에 얼굴을 비춥니다. 이미 저장한 사진은 사진 앱의 편집 기능을 사용해 보세요.</p></details></div>
+<p>더 긴 부메랑이나 다른 색상을 원하시나요? 전체 카메라에서 <strong><bdi>Pro</bdi></strong>를 누르면 일회성 구매 가격을 확인할 수 있어요. 이전에 구매했다면 <strong><bdi>구매 복원</bdi></strong>을 누르세요.</p></div></article>
+  </main>
+  <footer id="support"><a href="index-ko.html">SelfieGlow</a><nav aria-label="지원 및 법적 고지"><a href="mailto:selfieglowcam@gmail.com">고객 지원</a><a href="terms.html#ko">이용 약관</a><a href="privacy.html#ko">개인정보 처리방침</a></nav></footer>
+</body>
+</html>

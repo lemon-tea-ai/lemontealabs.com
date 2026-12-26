@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundmory — Apple Watch recordings you can search on iPhone</title>
+  <meta name="description" content="Record on Apple Watch, replay on iPhone, and search your transcripts. Soundmory is free to download.">
+  <link rel="canonical" href="https://lemontealabs.com/soundmory/listen.html">
+  <meta property="og:title" content="Soundmory — Apple Watch recordings you can search on iPhone">
+  <meta property="og:description" content="Record on Apple Watch, replay on iPhone, and search your transcripts. Soundmory is free to download.">
+  <meta property="og:url" content="https://lemontealabs.com/soundmory/listen.html">
+  <meta property="og:image" content="https://lemontealabs.com/soundmory/assets/morning-walk.webp">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Soundmory",
+    "operatingSystem": "iOS, watchOS",
+    "applicationCategory": "ProductivityApplication",
+    "downloadUrl": "https://apps.apple.com/app/id6836648284",
+    "offers": {
+      "@type": "Offer",
+      "name": "Soundmory download",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="home.js?v=voice1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="brand" href="listen.html" aria-label="Soundmory home"><img src="assets/soundmory.svg" alt="" width="52" height="52"><span>Soundmory</span></a>
+    <nav aria-label="Main"><a href="find-a-phrase.html">Guide</a><a href="our-story.html">Our story</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 id="hero-title"><span>Find the thought</span> <span>you had on that walk.</span></h1>
+        <p>Record on Apple Watch. Search a few words on your iPhone and tap to hear what you said.</p>
+        <a class="store-button" href="https://apps.apple.com/app/id6836648284">View on the App Store</a>
+        <p class="price-note">Recording and playback are free. Version 1.1 offers on-device transcription. In version 1.2, Soundmory Cloud includes 14 hours of speech each week for $4.99 per month or $39.99 per year in the U.S.</p>
+      </div>
+      <figure class="moment">
+        <img class="walk-photo" src="assets/morning-walk.webp" width="1536" height="1024" fetchpriority="high" alt="An Apple Watch on a sunlit morning walk">
+        <figcaption class="clip-bar">
+          <a id="clip-toggle" class="clip-toggle" href="assets/morning-walk.mp3?v=voice1" aria-label="Play the Morning walk sample"><svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.8 19 12 8 19.2z" fill="currentColor" stroke="none"/></svg><svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4m7-12.4v12.4" stroke-width="3.4"/></svg></a>
+          <div id="wave" class="wave" aria-hidden="true"></div>
+          <time datetime="08:42">8:42 AM</time>
+          <span class="clip-words">I think I want to take the slower route.</span>
+        </figcaption>
+        <audio id="morning-audio" preload="none" src="assets/morning-walk.mp3?v=voice1"></audio>
+      </figure>
+    </section>
+    <section class="backstory" aria-labelledby="backstory-title">
+      <div class="backstory-copy">
+        <h2 id="backstory-title">Give AI the backstory.</h2>
+        <p>Keep a thought in your own words. Come back to it yourself, or choose a passage to share with AI.</p>
+      </div>
+      <div class="passage">
+        <div class="note-head"><h3>Morning walk</h3><button id="copy-passage" class="copy-button" type="button" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="2.5"/><rect x="3" y="7" width="13" height="14" rx="2.5" fill="var(--paper-card)"/></svg><span>Copy passage</span></button></div>
+        <blockquote id="passage-text">I think I want to take <mark>the slower route.</mark> It’s so much quieter this way, and it gives me time to think.</blockquote>
+      </div>
+      <a class="guide-link" href="find-a-phrase.html">How to find a phrase in an Apple Watch recording <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6m-10 0h10v10"/></svg></a>
+    </section>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <section class="backstory family-story" id="back-seat-song" aria-labelledby="song-title">
+      <div class="backstory-copy">
+        <h2 id="song-title">The back-seat song</h2>
+        <p>My daughter was singing in the back seat on our drive home, making up the words as she went.</p>
+        <p>With Soundmory, I can listen back that night, pick out her tune on the piano, and add a few chords of my own. I want to play it for her on our next drive.</p>
+      </div>
+      <a class="family-art" href="assets/back-seat-song.jpg">
+        <img src="assets/back-seat-song.webp" width="1280" height="1280" loading="lazy" decoding="async" alt="Four illustrated panels. A girl sings “Moon, save a seat for me” in the back seat. That night her parent replays the recording in Soundmory and adds piano chords to her tune. The final panel reads “Record on Apple Watch. Replay on iPhone.”">
+        <span>Open full-size illustration</span>
+      </a>
+    </section>
+  </main>
+  <footer class="footer shell"><span>Soundmory</span><nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:soundmory@gmail.com">Contact</a></nav></footer>
+</body>
+</html>

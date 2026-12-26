@@ -1,0 +1,121 @@
+/* Inclusive controls for the four guide templates. The legal pages retain their own CSS. */
+.mast { position: relative; container: mast / inline-size; column-gap: clamp(.8rem, 2vw, 1.6rem); row-gap: .3rem }
+.mast .brand { margin-inline-end: auto }
+.mast a, .mast .languages summary, footer a { min-block-size: 2.75rem; display: inline-flex; align-items: center }
+.mast .languages { border: none; margin: 0; font-weight: 600; flex: none }
+.mast .languages summary { gap: .4rem; cursor: pointer; font-size: .96rem; padding: 0; list-style: none }
+.mast .languages summary::after {
+  content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.7px 1.7px 0;
+  transform: translateY(-.1rem) rotate(45deg); margin-inline: .17rem;
+}
+.mast .languages[open] summary::after { transform: translateY(.12rem) rotate(225deg) }
+.languages summary::-webkit-details-marker { display: none }
+/* Let an open language list take its natural height, including at large text sizes. */
+.mast:has(.languages[open]) { display: grid; grid-template-columns: minmax(0,1fr); align-items: start }
+.mast:has(.languages[open]) > .brand { grid-area: 1 / 1; justify-self: start; z-index: 1; width: fit-content }
+.mast:has(.languages[open]) > :is(nav,a:not(.brand)) { display: none }
+.mast .languages[open] { grid-area: 1 / 1; width: 100% }
+.mast .languages[open] summary { display: flex; width: fit-content; margin-inline-start: auto }
+.mast .languages nav {
+  margin-top: .8rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem .45rem;
+  color: #19191d; padding-block: .65rem; border-block: 1px solid #19191d38; width: 100%;
+}
+.mast .languages nav a {
+  text-decoration: none; border-radius: .65rem; font-size: .96rem; padding-inline: .6rem;
+}
+.mast .languages nav a[aria-current] { background: #19191d; color: #fff }
+.languages nav a[href]:hover { text-decoration: underline }
+.mast .languages nav a:focus-visible { outline-offset: -.14rem }
+.mast .languages nav a[aria-current]:focus-visible { outline-color: #ffe6a3 }
+.glossary { margin-block: 1.2rem; border-block: 1px solid #19191d35 }
+.glossary summary { cursor: pointer; padding-block: .8rem; font-size: 1rem; line-height: 1.5; font-weight: 630 }
+.glossary table { width: 100%; text-align: start; table-layout: fixed; margin-bottom: .8rem; border-collapse: collapse; font-size: 1rem }
+.glossary th, .glossary td { text-align: start; padding: .52rem .4rem; border-top: 1px solid #19191d20 }
+.glossary th { font-weight: 570 }
+.glossary td { color: #544c54 }
+body .download { text-align: center; text-wrap: balance }
+.mast nav a, .mast .brand, .languages, footer a { max-width: 100% }
+html:not(:lang(en)) :is(h1,h2,.lead) { text-wrap: balance }
+html:not(:lang(en)) :is(.intro,.lesson) h1 { line-height: 1.14; letter-spacing: -.033em; max-width: none }
+html:not(:lang(en)) .stage h1 { font-size: clamp(2.35rem,5.2vw,5.1rem); line-height: 1.06; letter-spacing: -.032em }
+html:not(:lang(en)) :is(.stage,.line,.intro,.lesson) > * { min-width: 0 }
+svg.chart { display: block; width: 100%; height: auto; border-radius: 1.4rem }
+.lesson .lamp { border-radius: 1.5rem; padding-inline: .5rem; padding-top: 1.25rem }
+.lesson .ring { margin-bottom: 1.7rem }
+.lesson legend { font-size: 1rem }
+.lesson .lights label { font-size: .86rem }
+.lamp:has([value=white]:checked) { --light: #fff; --shine: #eeeef0 }
+.lamp:has([value=cool]:checked) { --light: #e0edff; --shine: #83baff }
+.lights { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.lights label { text-align: center; line-height: 1.35 }
+dt::before { flex: none }
+dd { margin: .3rem 0 0; margin-inline-start: 2.22rem }
+html:is(:lang(ar),:lang(zh),:lang(ja),:lang(ko)) body :is(h1,h2,.intro h1,.lesson h1,.stage h1,.steps h2,.download) {
+  letter-spacing: normal; line-height: 1.28;
+}
+html:is(:lang(zh),:lang(ja),:lang(ko)) body :is(p,dd,summary) { line-height: 1.75 }
+html:lang(ko) body { word-break: keep-all }
+html[dir=rtl] body { text-align: start; letter-spacing: normal }
+html[dir=rtl] .brand { margin-inline-end: 0; margin-left: auto }
+html[dir=rtl] body :is(h1,h2,.intro h1,.lesson h1,.stage h1,.steps h2,.download,label,summary) { line-height: 1.45 }
+html[dir=rtl] body :is(p,dd) { line-height: 1.85 }
+html[dir=rtl] table td { text-align: left }
+html[dir=rtl] svg.chart, html[dir=rtl] svg.room { direction: ltr }
+@media (max-width: 56rem) {
+  html:not(:lang(en)) :is(.intro,.lesson,.stage) h1 { font-size: clamp(2rem,8.6vw,3.4rem) }
+  .lesson .lamp { margin-block-start: 1.5rem }
+  .article main { padding-top: .6rem }
+}
+@media (max-width: 39rem) {
+  body .mast { column-gap: .62rem; padding-block: .86rem 1.1rem; align-items: center }
+  .mast > nav, .mast > a:not(.brand) { order: 3; flex-basis: 100%; font-size: .96rem }
+  .mast .languages summary { font-size: .9rem }
+  .mast > nav a, .mast > a:not(.brand) { min-block-size: 2.75rem }
+  .mast .brand { font-size: 1.05rem }
+  .mast .brand img { width: 2rem; height: 2rem }
+  .article .mast + main { padding-block-start: 0 }
+  .article .intro { margin-top: .25rem }
+  .home .stage { padding-top: .3rem }
+  footer, footer nav { column-gap: .95rem; row-gap: .4rem }
+}
+@container mast (max-width: 33rem) {
+  .mast .languages nav { justify-content: start; gap: .18rem }
+}
+@container mast (max-width: 15.5rem) {
+  .mast .languages { order: 2; max-width: 100% }
+  .mast .brand { flex-basis: 100% }
+  body .mast:has(.languages[open]) > .brand { grid-area: 1 / 1 }
+  body .mast .languages[open] { grid-area: 2 / 1 }
+  body .mast .languages[open] summary { margin-inline-start: 0 }
+  body .mast .languages nav a { padding-inline: .35rem }
+  .mast .brand img { width: 1.55rem; height: 1.55rem }
+  .mast .brand { gap: .25rem; font-size: .95rem }
+}
+/* Container queries in em also respond to the reader's text-size setting. */
+.article main, .home main { container: guide / inline-size }
+@container guide (max-width: 49em) {
+  .article .lesson, .article .intro { display: block }
+  .article .lesson { background: none; padding: 0 }
+  .article .lesson .lamp, .article .intro .chart, .article .intro .plan, .article .lesson .chart { margin: 1.6rem auto 0 }
+  .article .intro .plan, .article .lesson .chart, .article .lesson .lamp { max-width: 28rem }
+  .article .intro .download, .article .lesson .download { padding-inline: .85rem }
+}
+@container guide (max-width: 42em) {
+  .home .stage, .home .line { grid-template-columns: 1fr; gap: 1.15rem }
+}
+@container guide (max-width: 17em) {
+  body .lights { grid-template-columns: 1fr }
+  body .lights label { flex-direction: row; gap: .75rem; text-align: start; padding-inline: .65rem }
+  .lights input { flex-shrink: 0 }
+  body .download { padding-inline: .42rem; gap: .2rem }
+  body .lamp { padding-inline: .2rem }
+  body .intro .download span, body .lesson .download span, body .stage .download span { display: none }
+  body .glossary th, body .glossary td { display: block; width: 100%; padding-inline: .15rem }
+  body .glossary td { border: 0; padding-top: 0 }
+  body .glossary tr { display:block; width:100% }
+  .glossary table { overflow-wrap: anywhere }
+}
+@media (forced-colors:active) {
+  .languages nav a[aria-current] { outline: 2px solid Highlight; text-decoration: underline }
+  .ring { forced-color-adjust: none }
+}

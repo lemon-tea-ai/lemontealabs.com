@@ -1,0 +1,16 @@
+# AI ML Prep: Interview Practice
+
+> AI ML Prep is an iPhone app for machine learning interviews. Its free five-minute fraud review case has a public prompt and a worked example. The full app library contains 133 concept questions and 94 system design cases across 11 domains.
+
+## Practice and guides
+
+- [Product and browser practice](https://lemontealabs.com/ai-ml-prep/practice.html): Try the prompt, compare your reasoning, and see the app screens.
+- [ML system design interview field guide](https://lemontealabs.com/ai-ml-prep/ml-system-design-interview-guide/): A five-minute rehearsal for framing a decision, setting a baseline, evaluating a model, and defending a tradeoff.
+- [Worked fraud review queue](https://lemontealabs.com/ai-ml-prep/fraud-review-queue/): The source for the illustrative 500-review example, precision and recall calculations, delayed labels, and a 250-review follow-up.
+
+## Product information
+
+- [Apple App Store](https://apps.apple.com/us/app/ai-ml-prep-interview-practice/id6760281969): Current release, compatibility, and regional purchase information.
+- [App support](https://lemontealabs.com/ai-ml-prep/support/): Practice, purchase restoration, microphone access, and support contact.
+- [Privacy policy](https://lemontealabs.com/ai-ml-prep/privacy/)
+- [Terms of service](https://lemontealabs.com/ai-ml-prep/terms/)

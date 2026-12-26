@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
 <meta name="referrer" content="no-referrer">
+<script>
+  (() => {
+    function openInvite() {
+      if (/^#invite=[A-Z]{4}-[A-Z0-9]{4}$/i.test(location.hash)) {
+        location.replace('/momo-pour/support.html' + location.search + location.hash);
+      }
+    }
+    addEventListener('hashchange', openInvite);
+    openInvite();
+  })();
+</script>
 <title>Momo Pour — 给小猫拉一杯猫咪拿铁 | Lemon Tea Labs</title>
 <meta name="description" content="开一家招待街坊小猫的咖啡馆。慢慢在奶泡上画爱心、天鹅和猫胡须，把喜欢的那几杯收进「我的作品」。">
 <link rel="canonical" href="https://lemontealabs.com/zh/momo-pour/">
@@ -61,13 +72,13 @@
 <li><span aria-hidden="true">3</span><p>打开「雕花」，用「拉线」拉出两只耳朵，再用「描绘」添上眼睛、鼻子和微笑。</p></li></ol>
       <p class="note">在 iPhone 或 iPad 上拉花，也可以在配对的 Apple Watch 上探望咖啡馆里的猫咪。</p>
     </section>
-    <aside id="guides" aria-label="相关教程"><a href="https://lemon-tea-ai.github.io/momo-pour/" target="_blank" rel="noopener noreferrer">看 11 秒猫咪拉花示范<svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></aside>
+    <aside id="guides" aria-label="相关教程"><a href="https://lemontealabs.com/momo-pour/lesson.html" target="_blank" rel="noopener noreferrer">看 11 秒猫咪拉花示范<svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></aside>
   </div>
 </main>
 <footer class="wrap">
   <span>© Lemon Tea Labs</span>
-  <a href="https://lemon-tea-ai.github.io/momo-pour/support.html" target="_blank" rel="noopener noreferrer">技术支持</a>
-  <a href="https://lemon-tea-ai.github.io/momo-pour/privacy.html" target="_blank" rel="noopener noreferrer">隐私政策</a>
+  <a href="https://lemontealabs.com/momo-pour/support.html" target="_blank" rel="noopener noreferrer">技术支持</a>
+  <a href="https://lemontealabs.com/momo-pour/privacy.html" target="_blank" rel="noopener noreferrer">隐私政策</a>
   <a href="/?lang=zh#apps">全部应用</a>
 </footer>
 <dialog aria-label="应用截图">

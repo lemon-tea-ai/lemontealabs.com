@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud detection system design interview | Worked review queue example</title>
+  <meta name="description" content="A worked ML interview example with 500 daily reviews, precision at capacity, delayed fraud labels, and a follow-up at 250 reviews.">
+  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+  <link rel="canonical" href="https://lemontealabs.com/ai-ml-prep/fraud-review-queue/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI ML Prep">
+  <meta property="og:title" content="Fraud detection system design interview | Worked review queue example">
+  <meta property="og:description" content="A worked ML interview example with 500 daily reviews, precision at capacity, delayed fraud labels, and a follow-up at 250 reviews.">
+  <meta property="og:url" content="https://lemontealabs.com/ai-ml-prep/fraud-review-queue/">
+  <meta property="og:image" content="https://lemontealabs.com/ai-ml-prep/assets/queue-notes-1280.webp">
+  <meta property="og:image:alt" content="A notebook sketch narrowing 100,000 transactions to 500 reviews">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../fieldnotes.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How do you design a fraud review queue?",
+      "description": "A worked ML interview example with 500 daily reviews, precision at capacity, delayed fraud labels, and a follow-up at 250 reviews.",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://lemontealabs.com/ai-ml-prep/fraud-review-queue/",
+      "author": {
+        "@type": "Organization",
+        "name": "AI ML Prep",
+        "url": "https://lemontealabs.com/ai-ml-prep/practice.html"
+      },
+      "citation": [
+        "https://dalpozz.github.io/static/pdf/TNNLS_2017.pdf",
+        "https://doi.org/10.1371/journal.pone.0118432"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="masthead" id="top">
+      <a class="brand" href="../practice.html"><img width="120" height="120" src="../assets/app-icon.png" alt="">AI ML Prep</a>
+      <nav aria-label="Main navigation">
+        <a href="../ml-system-design-interview-guide/">Field guide</a>
+        <a class="support-nav" href="../support/">Support</a>
+        <a class="store" href="https://apps.apple.com/us/app/ai-ml-prep-interview-practice/id6760281969">Get the app <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </header>
+    <main id="main" class="article"><article>
+      <h1>How do you design a fraud review queue?</h1>
+    <p class="intro">Rank transactions by risk and send the top 500 to investigators as a baseline. Compare alternative rankings at the same daily capacity. Measure how many reviews find fraud, how much fraud is missed, and how much loss the team can actually prevent.</p>
+    <p>This is the free design case in AI ML Prep. The counts below are interview assumptions. The papers at the end explain how delayed feedback and class imbalance affect evaluation.</p>
+    <section id="prompt"><h2>The interview prompt</h2>
+    <p>A payments team sees 100,000 transactions a day. About 200 eventually prove fraudulent. Each transaction has a risk score, investigators can review 500, and confirmed labels arrive after 30 days. Assume a daily batch for this exercise. How would you fill the queue?</p></section>
+    <section id="rank"><h2>Which transactions get a slot?</h2>
+    <p>Start with the highest scores. If review time and preventable loss are roughly equal across cases, that is a reasonable way to seek more frauds within the team’s capacity. Ask whether an investigation can still prevent the loss by the time it starts.</p>
+    <p>A lower-risk payment can deserve an earlier review when more money is recoverable. With calibrated probabilities, compare the probability of fraud multiplied by the recoverable amount and the chance of stopping it, less review and customer-friction costs. If review times vary, try ranking by expected net benefit per investigator minute and replay both policies under the same time budget.</p></section>
+    <section id="metrics"><h2>What do 120 confirmed catches tell you?</h2>
+    <p>After labels mature, suppose investigators found 120 of the day’s 200 frauds in the top 500. That gives you two denominators.</p>
+    <table><caption>One day with 500 review slots</caption><thead><tr><th scope="col">Measure</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead>
+    <tbody><tr><th scope="row">Precision@500</th><td>120 ÷ 500 reviewed</td><td>24%</td></tr>
+    <tr><th scope="row">Recall@500</th><td>120 ÷ 200 frauds</td><td>60%</td></tr>
+    <tr><th scope="row">False alarms</th><td>500 − 120</td><td>380</td></tr>
+    <tr><th scope="row">Missed frauds</th><td>200 − 120</td><td>80</td></tr></tbody></table>
+    <p>The 380 false alarms used investigator time. The 80 misses tell a different story about coverage. Neither count tells you the dollars saved. For that, measure recoverable amounts and the effect of the intervention.</p></section>
+    <section id="feedback"><h2>What can you know tomorrow?</h2>
+    <p>Track queue volume, time to review, missing features, and changes in the score distribution immediately. Investigators see cases the policy selected. Their fast feedback alone cannot tell you recall across all transactions. After 30 days, compare like-for-like cohorts using confirmed outcomes, including outcomes outside the queue. If those labels are incomplete, say how you would audit a sample outside it.</p></section>
+    <section id="half-capacity"><h2>What changes at 250 reviews?</h2>
+    <p>Keep the same ranking for the first comparison and move the cutoff to 250. You need to know how many of the 120 catches were in those first 250 positions. Halving the original counts would assume the frauds were evenly distributed across the queue.</p>
+    <p>For example, <em>if</em> the top 250 contained 90 confirmed frauds, precision would be 90 ÷ 250 = 36% and recall would be 90 ÷ 200 = 45%. In this scenario the smaller queue saves 250 reviews and misses 30 additional frauds. Replay the ranking on mature days to find the actual tradeoff.</p></section>
+    <h2>What would you improve on a retry?</h2>
+    <p>Check whether your answer names the decision owner, gives both denominators, handles delayed labels, and says what evidence would change the ranking. Pick one missing piece and <a href="../practice.html#practice">try the case again</a>. For a reusable outline, <a href="../ml-system-design-interview-guide/">read the ML system design interview field guide</a>.</p>
+    <aside class="sources" aria-label="References"><h2>Sources</h2><ul>
+    <li>Dal Pozzolo and colleagues, <a href="https://dalpozz.github.io/static/pdf/TNNLS_2017.pdf">Credit Card Fraud Detection: A Realistic Modeling and a Novel Learning Strategy</a>. The paper describes verification delays and limited investigator capacity.</li>
+    <li>Saito and Rehmsmeier, <a href="https://doi.org/10.1371/journal.pone.0118432">The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</a>.</li></ul></aside>
+    </article></main>
+    <footer>
+      <a class="footer-name" href="../practice.html">AI ML Prep</a>
+      <nav aria-label="Footer"><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+    </footer>
+  </div>
+</body>
+</html>

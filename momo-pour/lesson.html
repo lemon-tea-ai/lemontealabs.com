@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <script>
+    // Keep the code in the fragment, including when an invite opens in this tab.
+    function routeInvite() {
+      if (/^#invite=[A-Z]{4}-[A-Z0-9]{4}$/i.test(location.hash)) {
+        location.replace('support.html' + location.search + location.hash);
+      }
+    }
+    window.addEventListener('hashchange', routeInvite);
+    routeInvite();
+  </script>
+  <title>Momo Pour — Cozy Cat Latte Art Game for iPhone and iPad</title>
+  <meta name="description" content="Run a little cat café in Momo Pour. Watch the in-game cat latte lesson, follow the three steps, and pour your own designs on iPhone and iPad.">
+  <meta name="apple-itunes-app" content="app-id=6843292231">
+  <link rel="canonical" href="https://lemontealabs.com/momo-pour/lesson.html">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="home.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Momo Pour — Cozy Cat Latte Art">
+  <meta property="og:description" content="Pour a cat for a cat. Watch Momo Pour’s 11-second lesson and try making a face in the foam.">
+  <meta property="og:url" content="https://lemontealabs.com/momo-pour/lesson.html">
+  <meta property="og:image" content="https://lemontealabs.com/momo-pour/latte-art.jpg">
+  <meta property="og:image:alt" content="Two illustrated lattes with a rosetta and a smiling foam cat on a green checked cloth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Momo Pour — Cozy Cat Latte Art">
+  <meta name="twitter:description" content="A latte art game for iPhone and iPad. Learn to draw a cat in the foam.">
+  <meta name="twitter:image" content="https://lemontealabs.com/momo-pour/latte-art.jpg">
+  <meta name="twitter:image:alt" content="Two illustrated lattes with a rosetta and a smiling foam cat on a green checked cloth.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Momo Pour: Cozy Cat Latte Art",
+    "url": "https://lemontealabs.com/momo-pour/lesson.html",
+    "operatingSystem": ["iOS 17.0 or later", "iPadOS 17.0 or later"],
+    "applicationCategory": "GameApplication",
+    "genre": "Simulation",
+    "inLanguage": ["en", "ja", "ko", "zh-Hans", "zh-Hant", "de", "fr", "es"],
+    "downloadUrl": "https://apps.apple.com/app/id6843292231",
+    "image": "https://lemontealabs.com/momo-pour/latte-art.jpg",
+    "author": {"@type": "Person", "name": "Ke Zhu"}
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="lesson.html">
+      <img src="icon.svg" alt="" width="44" height="44">
+      Momo Pour
+    </a>
+    <nav aria-label="Main">
+      <a href="#guide">Lesson</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Pour a cat <em>for a cat.</em></h1>
+        <p class="lead">Draw latte art with your finger. Serve Momo and the neighborhood cats in a cozy café game.</p>
+        <a class="download" href="https://apps.apple.com/app/apple-store/id6843292231?pt=127458887&amp;ct=momoCatLesson&amp;mt=8">
+          Download on the App Store
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13"/>
+          </svg>
+        </a>
+        <p class="note">Free on iPhone and iPad · In-app purchases</p>
+      </div>
+      <figure id="guide" tabindex="-1">
+        <div class="player">
+          <img id="cup" tabindex="-1" class="still" src="cat-pour.jpg" alt="A smiling cat drawn in latte foam" width="720" height="720" hidden>
+          <video id="pour" controls muted playsinline preload="none" width="720" height="720" poster="cat-pour.jpg"
+                 src="cat-pour.mp4" aria-label="Cat latte lesson from Momo Pour, 11 seconds, silent"
+                 aria-describedby="steps">
+            <a href="cat-pour.mp4">Open the silent cat latte lesson</a>
+          </video>
+          <button class="play" type="button" aria-controls="pour" hidden>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M3 2.6a1 1 0 0 1 1.5-.9l9.2 5.4a1 1 0 0 1 0 1.8l-9.2 5.4a1 1 0 0 1-1.5-.9z"/>
+              </svg>
+              <span id="play-label">Play full lesson</span> <span class="time">0:11</span>
+            </span>
+          </button>
+        </div>
+        <figcaption>
+          <span id="now" role="status" aria-atomic="true">Silent in-game lesson</span>
+          <button id="all" type="button" aria-controls="pour" hidden>Play full lesson</button>
+        </figcaption>
+        <p class="error" role="alert" hidden>Video unavailable. Follow the illustrated steps or <a href="cat-pour.mp4">open the full video</a>.</p>
+      </figure>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <div class="step-header">
+          <h2 id="steps-title">Step by step</h2>
+          <label hidden><input id="stills" type="checkbox"> Stills only</label>
+        </div>
+        <ol id="steps" role="list">
+          <li>
+            <a class="step" href="head.mp4" aria-label="Play step 1, Pour the head" aria-describedby="head-text">
+              <span class="thumb"><img src="head.jpg" width="64" height="64" alt="A white circle of foam"></span>
+              <span><strong>1. Pour the head</strong><span id="head-text">Hold the spout low to pour a white circle.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="step" href="ears.mp4" aria-label="Play step 2, Shape the ears" aria-describedby="ears-text">
+              <span class="thumb"><img src="ears.jpg" width="64" height="64" alt="Two points on the top edge of the circle"></span>
+              <span><strong>2. Shape the ears</strong><span id="ears-text">Use ETCH → Pull to lift two points at the top.</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="step" href="face.mp4" aria-label="Play step 3, Draw the face" aria-describedby="face-text">
+              <span class="thumb"><img src="face.jpg" width="64" height="64" alt="A foam cat with closed eyes, a nose and a smile"></span>
+              <span><strong>3. Draw the face</strong><span id="face-text">Use Draw for two eyes, a nose and a smile.</span></span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Your turn at the café</h2>
+        <p>In Momo Pour, open <strong>Pouring demos</strong>, choose <strong>Cat</strong> and tap <strong>Try this pour</strong>.</p>
+        <img class="cafe" src="cafe-header.jpg" alt="An orange tabby holding a cup behind the café counter." width="1600" height="686" loading="lazy">
+      </div>
+      <div>
+        <details>
+          <summary>What can I play for free?</summary>
+          <p>Serve café visitors, practice all five designs and save cups in My Patterns. In Free Pour, try espresso, matcha or cocoa. The Cozy Café Collection and Pastry Treat Pouches are optional purchases.</p>
+        </details>
+        <details>
+          <summary>Can I play offline?</summary>
+          <p>Yes. You can pour, watch lessons and save cups offline. Friend invites need iCloud and an internet connection. Purchases and restores also need a connection.</p>
+        </details>
+        <details>
+          <summary>Which devices can I use?</summary>
+          <p>Pour on an iPhone with iOS 17 or later or an iPad with iPadOS 17 or later. Pair an iPhone with an Apple Watch running watchOS 10 or later to see your Cat Book and recent cups on your wrist.</p>
+        </details>
+        <details>
+          <summary>Which languages are available?</summary>
+          <p>Play in English, French, German, Japanese, Korean, Simplified Chinese, Spanish or Traditional Chinese. App Store availability varies by region.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Ke Zhu</span>
+    <nav aria-label="Footer">
+      <a href="support.html">Player support</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+  </footer>
+
+  <script src="lesson.js"></script>
+</body>
+</html>

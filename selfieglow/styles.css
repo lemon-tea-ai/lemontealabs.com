@@ -1,0 +1,80 @@
+* { box-sizing: border-box }
+:root { font: 100%/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #19191d; background: #fff }
+body { --light: #ffefe0; --shine: #ffb566; margin: 0; overflow-wrap: anywhere }
+.home { background: var(--light) }
+.home:has([value=white]:checked) { --light: #fff; --shine: #eeeef0 }
+.home:has([value=cool]:checked) { --light: #e0edff; --shine: #83baff }
+@media (prefers-reduced-motion:no-preference) { .home { transition: background-color .25s } }
+main, .mast, footer { width: min(88%, 68rem); margin-inline: auto }
+.mast, footer, nav, .brand { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap }
+.mast, footer { justify-content: space-between; padding-block: 1.6rem }
+nav { font-size: .97rem }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .07em; font-weight: 600 }
+a:hover { text-decoration-thickness: .15em }
+:focus-visible { outline: 3px solid #5b48ce; outline-offset: .25rem }
+.brand { font-size: 1.32rem; letter-spacing: -.03em; gap: .65rem; font-weight: 760; text-decoration: none }
+.brand img, .app-icon { border-radius: 24%; border: 1px solid #16141c1a; background: white }
+.stage { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5%; padding-block: clamp(2rem, 6vw, 5rem); align-items: center }
+h1, h2 { line-height: 1.08; margin: 0; letter-spacing: -.03em; text-wrap: balance }
+h1 { font-size: clamp(2.9rem, 6.6vw, 5.6rem); line-height: 1.01; letter-spacing: -.035em; word-spacing: .015em }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem) }
+p { margin: 0 0 1rem }
+p:last-child { margin-bottom: 0 }
+.lead { font-size: clamp(1.14rem, 2vw, 1.38rem); line-height: 1.45; max-width: 31rem; margin: 1.6rem 0 2rem }
+.download { display: inline-flex; align-items: center; justify-content: center; letter-spacing: -.01em; gap: .7rem; color: #fff; background: #19191d; padding: .92rem 1.4rem; border-radius: 1.1rem; text-decoration: none; font-weight: 660; max-width: 100% }
+.download:hover { background: #37353d }
+.download span { font-size: 1.25rem; line-height: 1 }
+.lamp { background: #18171b; border-radius: 2.6rem; padding: 2.6rem 1rem 1.4rem; color: #fff; text-align: center; overflow: hidden }
+.ring { border: clamp(.85rem, 2vw, 1.3rem) solid var(--light); border-radius: 50%; width: 54%; aspect-ratio: 1; margin: .5rem auto 2.3rem; box-shadow: 0 0 1.6rem var(--shine), inset 0 0 1.6rem var(--shine), 0 0 5rem color-mix(in srgb, var(--shine) 53%, transparent), inset 0 0 4rem color-mix(in srgb, var(--shine) 45%, transparent) }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+legend { margin-inline: auto; font-size: 1.15rem; font-weight: 620 }
+.lights { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin-top: .85rem }
+.lights label { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .5rem 0; font-size: .92rem; font-weight: 560; cursor: pointer }
+.lights input { margin: 0; appearance: none; height: 2.3rem; width: 2.3rem; border-radius: 50%; background: #fff; color: #111; cursor: pointer; display: grid; place-items: center }
+[value=warm] { background: #ffefe0 !important }
+[value=cool] { background: #e0edff !important }
+.lights input:checked { box-shadow: 0 0 0 .2rem #18171b, 0 0 0 .33rem white }
+.lights input:checked::after { content: ""; display: block; width: .45rem; height: .9rem; border: solid currentColor; border-width: 0 3px 3px 0; transform: translateY(-.1rem) rotate(45deg) }
+.lights input:focus-visible { outline: 3px solid #bbacff; outline-offset: .53rem }
+.line { display: grid; grid-template-columns: 2fr 3fr; gap: 4%; padding-block: 2.7rem; border-top: 1px solid #19191d38; font-size: 1.14rem }
+footer { border-top: 1px solid #19191d38; font-size: .97rem; padding-block: 1.8rem 2.8rem }
+.article main, .container { width: min(88%, 45rem); margin: 0 auto; padding-block: 3rem 5rem; font-size: 1.125rem; line-height: 1.65 }
+.article h1, .container h1 { font-size: clamp(2.5rem, 5vw, 4.25rem) }
+.article h2, .container h2 { margin: 2.25rem 0 .9rem; font-size: clamp(1.45rem, 3vw, 1.8rem) }
+.article .lead { max-width: none }
+dt { display: flex; gap: .75rem; align-items: center; margin-top: 1rem; font-weight: 700 }
+dt::before { content: ""; border: 1px solid #17171a55; border-radius: 50%; width: 1.35rem; height: 1.35rem; background: white }
+dt:nth-of-type(2)::before { background: #ffefe0 }
+dt:nth-of-type(3)::before { background: #e0edff }
+dd { margin: .3rem 0 0 2.22rem }
+.app-icon { width: 1em; height: 1em; margin-inline-end: .35em; vertical-align: -.15em }
+.container h1 { margin-bottom: 1.15rem }
+.container footer { width: 100%; margin-top: 2.25rem }
+.language-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.4rem 0 2rem; font-size: 1rem }
+.language-links a { padding: .6rem .4rem; min-height: 2.75rem }
+.language-links a[aria-current] { text-decoration-thickness: .18rem }
+.container [dir=rtl] { text-align: start; letter-spacing: normal }
+.container [dir=rtl] h2 { letter-spacing: normal; line-height: 1.45 }
+@media (max-width: 760px) {
+  .stage, .line { grid-template-columns: 1fr; gap: 1.15rem; padding-block: 2rem }
+  .stage { gap: 2rem; padding-top: 1.4rem }
+  .mast, nav { gap: .9rem }
+  .mast { padding-block: 1.2rem }
+  .brand { font-size: 1.1rem; gap: .42rem }
+  .brand img { width: 2.15rem; height: 2.15rem }
+  .mast a:not(.brand) { font-size: .88rem }
+  .lead { margin: 1rem 0 1.25rem }
+  .lamp { border-radius: 1.75rem; padding: 1.4rem .55rem .85rem }
+  .ring { width: min(48%, 11rem); margin-bottom: 1.65rem }
+  .lights label { font-size: .82rem }
+  .download { font-size: .95rem; padding-inline: 1.05rem }
+  .article main, .container { padding-block: 1.5rem 3rem }
+}
+@media (max-width: 420px) { .mast nav a[href="#support"] { display: none } }
+@media (forced-colors: active) { .lights input { appearance: auto } }
+@media (max-width: 350px) {
+  .download span { display: none }
+  .download { font-size: .92rem; padding-inline: .8rem }
+  h1 { font-size: 2.45rem }
+}
+.container [dir=rtl] h1 { letter-spacing: normal; line-height: 1.24 }

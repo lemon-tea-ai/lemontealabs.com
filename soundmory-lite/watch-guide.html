@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record on Apple Watch, replay a mark on iPhone | Soundmory Lite</title>
+  <meta name="description" content="Hear two practice takes. Tap Apple Watch to mark one while recording, check sync in Today, then tap Latest mark on iPhone. Export a synced hour as M4A.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="watch-guide.css">
+  <link rel="canonical" href="https://lemontealabs.com/soundmory-lite/watch-guide.html">
+  <link rel="alternate" hreflang="en" href="https://lemontealabs.com/soundmory-lite/watch-guide.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lemontealabs.com/soundmory-lite/watch-guide-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Soundmory Lite">
+  <meta property="og:url" content="https://lemontealabs.com/soundmory-lite/watch-guide.html">
+  <meta property="og:title" content="Mark a take. Hear it again. | Soundmory Lite">
+  <meta property="og:description" content="Hear the difference a single beat makes. Mark a take on Apple Watch and replay it on iPhone after sync.">
+  <meta property="og:image" content="https://lemontealabs.com/soundmory-lite/assets/mark-replay/share-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Soundmory Lite. Mark a take on Apple Watch, then tap Latest mark on iPhone after sync.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="assets/mark-replay/listen.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="guide.html"><img src="icon.png" width="36" height="36" alt="">Soundmory Lite</a>
+    <a class="language" href="watch-guide-zh.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  </header>
+  <main>
+    <h1>Mark a take.<br><span>Hear it again.</span></h1>
+    <p class="lead">While recording on Apple Watch, tap after the last note. Once the audio syncs, tap <strong>Latest mark</strong> on iPhone.</p>
+    <a class="store" id="download" href="https://apps.apple.com/app/apple-store/id6834544540?pt=127458887&amp;ct=liteGuideEN&amp;mt=8">
+      Get Lite free on the App Store
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+    <p class="requirements">Requires an Apple Watch (watchOS 10+) paired with an iPhone (iOS 17+). <span>English interface. No transcription.</span></p>
+
+    <section class="listen" id="listen" aria-labelledby="listen-title">
+      <h2 id="listen-title">Which take pauses longer?</h2>
+      <p>Web demo · Both synthesized takes start 10 seconds before the mark.</p>
+      <div class="sample" data-take="first">
+        <h3>First take <time datetime="09:42:15">9:42:15</time></h3>
+        <audio controls preload="none" aria-label="First take" src="assets/mark-replay/first.mp3"></audio>
+      </div>
+      <div class="sample" data-take="latest">
+        <h3>Latest mark <time datetime="10:42:15">10:42:15</time></h3>
+        <audio controls preload="none" aria-label="Latest take" src="assets/mark-replay/latest.mp3"></audio>
+      </div>
+      <p class="audio-error" role="status" hidden>Audio couldn’t play here. Open <a href="assets/mark-replay/first.mp3">take one</a> or <a href="assets/mark-replay/latest.mp3">take two</a> directly.</p>
+      <details class="answer">
+        <summary>Hear the difference?</summary>
+        <p>Both takes play the same notes. The second waits one extra beat before the final chord. The bookmark comes just after it. <a href="#download">Back to download</a></p>
+      </details>
+    </section>
+
+    <ol role="list" id="steps">
+      <li>
+        <h2>Mark on Apple Watch</h2>
+        <div class="start">
+          <img src="assets/mark-replay/watch-start.png" width="116" height="137" alt="Soundmory Lite on Apple Watch. The microphone sits above Tap to record.">
+          <p>Install Lite on your iPhone and paired watch. Get consent before recording others. On the watch, tap the mic above <strong>Tap to record</strong> and allow access if asked.</p>
+        </div>
+        <p>After the last note, tap the screen once. A bookmark <svg class="mark" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18l-8-5Z"/></svg> flashes and recording continues. Hold for <strong>1.2 seconds</strong> to stop.</p>
+      </li>
+      <li>
+        <h2>Check the audio on iPhone</h2>
+        <p>Open <strong>Today</strong> in Lite. Audio arrives in batches. <strong>Synced to iPhone</strong> shows the duration saved on your phone. Tap the duration for sync details.</p>
+        <figure class="today">
+          <img src="assets/mark-replay/today.png" width="1206" height="810" alt="Today shows two bookmarks, one minute synced to iPhone and Latest mark at 10:42:15 AM. The amount still on Watch is unknown.">
+          <figcaption>Today in Lite · iPhone Simulator example</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h2>Play the marked take</h2>
+        <p>Check the time on <strong>Latest mark</strong> in <strong>Today</strong>, then tap to play. You can hear up to <strong>10 seconds</strong> before the mark. In our example, 10:42:15 plays from 10:42:05.</p>
+        <p>To compare takes, tap the numbered bookmark and choose the earlier time in <strong>Marked moments</strong>. Here that’s <strong>9:42:15</strong>. For an earlier date, start in <strong>Library</strong>.</p>
+      </li>
+      <li>
+        <h2>Save an hour as M4A</h2>
+        <p>Expand the hour and tap <strong>Export M4A</strong>. The file includes only audio from that hour already on your iPhone. Export again if more arrives.</p>
+      </li>
+    </ol>
+
+    <details id="install">
+      <summary>App Store won’t open?</summary>
+      <p>Open this guide in Safari on your iPhone and try the <a href="#download">download button</a> again. You can also search the App Store for <strong>Soundmory Lite: Voice Memory</strong>. Look for the mint icon at the top of this page.</p>
+    </details>
+    <details id="sync">
+      <summary>Still waiting for a mark?</summary>
+      <p>A previous mark may still be showing while the new audio transfers. Keep both devices nearby with Bluetooth and Wi-Fi on. Open Lite on both, tap the synced duration in <strong>Today</strong> and choose <strong>Refresh</strong> if available. Uninstalling can erase local recordings.</p>
+      <p>If you stopped from your iPhone, check that the watch confirmed the stop. Audio can still be on its way.</p>
+    </details>
+    <details id="speech">
+      <summary>Does Lite transcribe speech?</summary>
+      <p>No. <strong>Next speech</strong> skips to detected speech on your iPhone. <strong>Library</strong> searches dates, hours and marks. Lite doesn’t create transcripts or summaries, so you can’t search spoken words.</p>
+    </details>
+    <details id="rehearsal">
+      <summary>Rehearsing a line instead?</summary>
+      <p>Say “Last train, wait for me!” Tap your watch at 10:30 while recording. After sync, open the numbered bookmark in <strong>Today</strong> and pick 10:30 in <strong>Marked moments</strong>.</p>
+      <figure class="spoken">
+        <figcaption>10:30</figcaption>
+        <img src="marked-hour.svg" width="480" height="80" alt="An example mark halfway through the 10 a.m. hour.">
+        <div aria-hidden="true"><span>10:00</span><span>11:00</span></div>
+      </figure>
+    </details>
+  </main>
+  <footer>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </footer>
+</body>
+</html>

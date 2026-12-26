@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://lemontealabs.com/momo-pour/support.html">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player support · Momo Pour</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>Momo Pour</strong><a href="privacy.html">Privacy policy</a></header>
+<main>
+<aside id="invite" aria-labelledby="invite-heading" hidden>
+<h2 id="invite-heading">Your café invite</h2>
+<p><code id="cafe-code"></code> <button id="copy-code" type="button">Copy code</button></p>
+<p><a href="https://apps.apple.com/app/id6843292231">Get Momo Pour on the App Store</a> · <a id="open-invite">Open in Momo Pour</a></p>
+<p>After installing, open Settings → Invite Friends and enter the code to claim your treat.</p>
+</aside>
+<h1>Player support</h1>
+<h2>Pour and save a cup</h2>
+<p>Tap Pour a Latte when a visitor arrives. Touch and hold the coffee to add milk. Move your finger to shape the foam, then tap Serve to give the cup to your visitor. Open My Patterns to find the finished cup, mark it as a favorite, share it or delete it.</p>
+<h2>Practice latte art</h2>
+<p>Open Pouring demos at the café to watch a heart, cat, tulip, rosetta or swan. Choose a step to replay it, change the playback speed or tap Try this pour. Open free pour lets you experiment without a customer order.</p>
+<h2>Purchases and treats</h2>
+<p>Tap the glaze swatch at the top of the café to open Café Boutique. Restore Purchases restores the Cozy Café Collection with the Apple Account used to buy it. A Pastry Treat Pouch adds two treats to the basket. Each treat invites one visitor. The visitor varies. If prices are unavailable, check your connection and tap Retry.</p>
+<h2>Friend invites</h2>
+<p>In Café Boutique, open Share Code or Redeem Invite. To redeem a friend’s code, sign in to iCloud on your iPhone or iPad and connect to the internet. Your café code is separate from your Apple Account.</p>
+<h2>Apple Watch</h2>
+<p>Open the café on your paired iPhone to update the Watch counter, Cat Book and recent cups. To continue a pour on iPhone, tap the phone button on the Watch and open Momo Pour through Handoff on iPhone.</p>
+<h2>Contact the developer</h2>
+<p>For a gameplay or purchase question, tell us what you tapped, what happened, and your device, operating system and app version. Reports on GitHub are public. Keep account details, invite codes and purchase receipts out of public reports.</p>
+<p><a href="https://github.com/lemon-tea-ai/lemon-tea-ai.github.io/issues/new?title=Momo%20Pour%20support">Contact Lemon Tea AI on GitHub</a></p>
+</main>
+<footer><a href="privacy.html">Privacy policy</a></footer>
+<script>
+const invite = document.getElementById('invite');
+const code = document.getElementById('cafe-code');
+const copy = document.getElementById('copy-code');
+const openInvite = document.getElementById('open-invite');
+
+function showInvite() {
+  const match = /^#invite=([A-Z]{4}-[A-Z0-9]{4})$/i.exec(location.hash);
+  invite.hidden = !match;
+  code.textContent = match ? match[1].toUpperCase() : '';
+  copy.textContent = 'Copy code';
+  if (match) {
+    openInvite.href = 'purrandpour://invite?code=' + code.textContent;
+  } else {
+    openInvite.removeAttribute('href');
+  }
+}
+
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    copy.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+});
+
+window.addEventListener('hashchange', showInvite);
+showInvite();
+</script>
+</body>
+</html>

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
 <meta name="referrer" content="no-referrer">
+<script>
+  (() => {
+    function openInvite() {
+      if (/^#invite=[A-Z]{4}-[A-Z0-9]{4}$/i.test(location.hash)) {
+        location.replace('/momo-pour/support.html' + location.search + location.hash);
+      }
+    }
+    addEventListener('hashchange', openInvite);
+    openInvite();
+  })();
+</script>
 <title>Momo Pour — Pour a cat for a cat | Lemon Tea Labs</title>
 <meta name="description" content="Run a little café for the neighborhood cats. Draw hearts, swans and whiskers in the foam, then save your favorites in My Patterns.">
 <link rel="canonical" href="https://lemontealabs.com/momo-pour/">
@@ -61,13 +72,13 @@
 <li><span aria-hidden="true">3</span><p>In ETCH, use Pull to shape two ears, then Draw to add the eyes, nose and smile.</p></li></ol>
       <p class="note">Pour on iPhone or iPad. The Apple Watch companion lets you visit your café cats.</p>
     </section>
-    <aside id="guides" aria-label="Related guides"><a href="https://lemon-tea-ai.github.io/momo-pour/" target="_blank" rel="noopener noreferrer">Watch the 11-second cat pour<svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></aside>
+    <aside id="guides" aria-label="Related guides"><a href="https://lemontealabs.com/momo-pour/lesson.html" target="_blank" rel="noopener noreferrer">Watch the 11-second cat pour<svg class="arr ne" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></aside>
   </div>
 </main>
 <footer class="wrap">
   <span>© Lemon Tea Labs</span>
-  <a href="https://lemon-tea-ai.github.io/momo-pour/support.html" target="_blank" rel="noopener noreferrer">Support</a>
-  <a href="https://lemon-tea-ai.github.io/momo-pour/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
+  <a href="https://lemontealabs.com/momo-pour/support.html" target="_blank" rel="noopener noreferrer">Support</a>
+  <a href="https://lemontealabs.com/momo-pour/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
   <a href="/#apps">All apps</a>
 </footer>
 <dialog aria-label="App screenshots">
