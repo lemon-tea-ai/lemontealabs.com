@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Soundmory — Apple Watch recordings you can search on iPhone</title>
-  <meta name="description" content="Record on Apple Watch, replay on iPhone, and search your transcripts. Soundmory is free to download.">
+  <meta name="description" content="Try a sample transcript search. Record on Apple Watch, replay a line on iPhone and choose on-device or Cloud transcription in Soundmory.">
   <link rel="canonical" href="https://lemontealabs.com/soundmory/listen.html">
   <meta property="og:title" content="Soundmory — Apple Watch recordings you can search on iPhone">
-  <meta property="og:description" content="Record on Apple Watch, replay on iPhone, and search your transcripts. Soundmory is free to download.">
+  <meta property="og:description" content="Try a sample transcript search. Record on Apple Watch, replay a line on iPhone and choose on-device or Cloud transcription in Soundmory.">
   <meta property="og:url" content="https://lemontealabs.com/soundmory/listen.html">
   <meta property="og:image" content="https://lemontealabs.com/soundmory/assets/morning-walk.webp">
   <meta property="og:type" content="website">
@@ -18,6 +18,7 @@
     "name": "Soundmory",
     "operatingSystem": "iOS, watchOS",
     "applicationCategory": "ProductivityApplication",
+    "description": "Try a sample transcript search. Record on Apple Watch, replay a line on iPhone and choose on-device or Cloud transcription in Soundmory.",
     "downloadUrl": "https://apps.apple.com/app/id6836648284",
     "offers": {
       "@type": "Offer",
@@ -28,7 +29,7 @@
   }
   </script>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=phrase2">
   <script src="home.js?v=voice1" defer></script>
 </head>
 <body>
@@ -41,9 +42,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="intro">
         <h1 id="hero-title"><span>Find the thought</span> <span>you had on that walk.</span></h1>
-        <p>Record on Apple Watch. Search a few words on your iPhone and tap to hear what you said.</p>
-        <a class="store-button" href="https://apps.apple.com/app/id6836648284">View on the App Store</a>
-        <p class="price-note">Recording and playback are free. Version 1.1 offers on-device transcription. In version 1.2, Soundmory Cloud includes 14 hours of speech each week for $4.99 per month or $39.99 per year in the U.S.</p>
+        <p>Record on Apple Watch. On iPhone, search the transcript for a few words and tap the passage to hear your voice again.</p>
+        <a class="store-button" href="https://apps.apple.com/app/apple-store/id6836648284?pt=127458887&amp;ct=smListenWeb&amp;mt=8">View on the App Store</a>
+        <p class="price-note">Recording, playback and bookmarks are free. On supported iPhones with iOS 26 or later, <a href="support.html#transcription">download the model</a> and keep Soundmory open to transcribe offline. An optional Soundmory Cloud subscription covers up to 42 hours of speech per week. For subscribers, Cloud takes priority when available.</p>
       </div>
       <figure class="moment">
         <img class="walk-photo" src="assets/morning-walk.webp" width="1536" height="1024" fetchpriority="high" alt="An Apple Watch on a sunlit morning walk">
@@ -51,18 +52,18 @@
           <a id="clip-toggle" class="clip-toggle" href="assets/morning-walk.mp3?v=voice1" aria-label="Play the Morning walk sample"><svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.8 19 12 8 19.2z" fill="currentColor" stroke="none"/></svg><svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4m7-12.4v12.4" stroke-width="3.4"/></svg></a>
           <div id="wave" class="wave" aria-hidden="true"></div>
           <time datetime="08:42">8:42 AM</time>
-          <span class="clip-words">I think I want to take the slower route.</span>
+          <span class="clip-words">“I think I want to take the slower route.”</span>
         </figcaption>
         <audio id="morning-audio" preload="none" src="assets/morning-walk.mp3?v=voice1"></audio>
       </figure>
     </section>
     <section class="backstory" aria-labelledby="backstory-title">
       <div class="backstory-copy">
-        <h2 id="backstory-title">Give AI the backstory.</h2>
-        <p>Keep a thought in your own words. Come back to it yourself, or choose a passage to share with AI.</p>
+        <h2 id="backstory-title">Remember just two words?</h2>
+        <p>In this sample, the words <a href="find-a-phrase.html#try-title">slower route</a> lead back to a quieter walk. Listen to the next sentence to hear why it mattered.</p>
       </div>
       <div class="passage">
-        <div class="note-head"><h3>Morning walk</h3><button id="copy-passage" class="copy-button" type="button" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="2.5"/><rect x="3" y="7" width="13" height="14" rx="2.5" fill="var(--paper-card)"/></svg><span>Copy passage</span></button></div>
+        <div class="note-head"><h3>Morning walk sample</h3><button id="copy-passage" class="copy-button" type="button" hidden><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="2.5"/><rect x="3" y="7" width="13" height="14" rx="2.5" fill="var(--paper-card)"/></svg><span>Copy passage</span></button></div>
         <blockquote id="passage-text">I think I want to take <mark>the slower route.</mark> It’s so much quieter this way, and it gives me time to think.</blockquote>
       </div>
       <a class="guide-link" href="find-a-phrase.html">How to find a phrase in an Apple Watch recording <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6m-10 0h10v10"/></svg></a>

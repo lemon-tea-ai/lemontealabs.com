@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lemontealabs.com/</loc></url>
-  <url><loc>https://lemontealabs.com/selfieglow/</loc></url>
-  <url><loc>https://lemontealabs.com/zh/selfieglow/</loc></url>
-  <url><loc>https://lemontealabs.com/soundmory-lite/</loc></url>
-  <url><loc>https://lemontealabs.com/zh/soundmory-lite/</loc></url>
-  <url><loc>https://lemontealabs.com/camera4/</loc></url>
-  <url><loc>https://lemontealabs.com/zh/camera4/</loc></url>
-  <url><loc>https://lemontealabs.com/soundmory/</loc></url>
-  <url><loc>https://lemontealabs.com/zh/soundmory/</loc></url>
+  <url><loc>https://lemontealabs.com/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/selfieglow/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/selfieglow/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/soundmory-lite/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/soundmory-lite/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/camera4/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/camera4/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/soundmory/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/soundmory/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lemontealabs.com/momo-pour/</loc></url>
   <url><loc>https://lemontealabs.com/zh/momo-pour/</loc></url>
   <url><loc>https://lemontealabs.com/screenfeed/</loc></url>
@@ -27,9 +27,9 @@
   <url><loc>https://lemontealabs.com/ai-ml-prep/support/</loc></url>
   <url><loc>https://lemontealabs.com/ai-ml-prep/terms/</loc></url>
   <url><loc>https://lemontealabs.com/camera4/guide.html</loc></url>
-  <url><loc>https://lemontealabs.com/camera4/iphone-4-camera-look.html</loc></url>
+  <url><loc>https://lemontealabs.com/camera4/iphone-4-camera-look.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lemontealabs.com/camera4/privacy.html</loc></url>
-  <url><loc>https://lemontealabs.com/camera4/save-original-photo.html</loc></url>
+  <url><loc>https://lemontealabs.com/camera4/save-original-photo.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lemontealabs.com/camera4/support.html</loc></url>
   <url><loc>https://lemontealabs.com/camera4/terms.html</loc></url>
   <url><loc>https://lemontealabs.com/daytold/de-DE/</loc></url>
@@ -64,8 +64,8 @@
   <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone-fr.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ja.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone-ko.html</loc></url>
-  <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone-zh.html</loc></url>
-  <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone.html</loc></url>
+  <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone-zh.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/selfieglow/backlit-selfie-iphone.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lemontealabs.com/selfieglow/boomerang-on-iphone-ar.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/boomerang-on-iphone-es.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/boomerang-on-iphone-fr.html</loc></url>
@@ -85,8 +85,8 @@
   <url><loc>https://lemontealabs.com/selfieglow/low-light-fr.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/low-light-ja.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/low-light-ko.html</loc></url>
-  <url><loc>https://lemontealabs.com/selfieglow/low-light-zh.html</loc></url>
-  <url><loc>https://lemontealabs.com/selfieglow/low-light.html</loc></url>
+  <url><loc>https://lemontealabs.com/selfieglow/low-light-zh.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/selfieglow/low-light.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lemontealabs.com/selfieglow/privacy.html</loc></url>
   <url><loc>https://lemontealabs.com/selfieglow/terms.html</loc></url>
   <url><loc>https://lemontealabs.com/soundmory-lite/guide.html</loc></url>
@@ -94,9 +94,18 @@
   <url><loc>https://lemontealabs.com/soundmory-lite/support.html</loc></url>
   <url><loc>https://lemontealabs.com/soundmory-lite/watch-guide-zh.html</loc></url>
   <url><loc>https://lemontealabs.com/soundmory-lite/watch-guide.html</loc></url>
-  <url><loc>https://lemontealabs.com/soundmory/find-a-phrase.html</loc></url>
-  <url><loc>https://lemontealabs.com/soundmory/listen.html</loc></url>
-  <url><loc>https://lemontealabs.com/soundmory/our-story.html</loc></url>
+  <url><loc>https://lemontealabs.com/soundmory/find-a-phrase.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/soundmory/listen.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/soundmory/our-story.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lemontealabs.com/soundmory/privacy.html</loc></url>
-  <url><loc>https://lemontealabs.com/soundmory/support.html</loc></url>
+  <url><loc>https://lemontealabs.com/soundmory/support.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/soundmory-lite/compare.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/ai-ml-prep/fraud-review-queue/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/ai-ml-prep/ml-system-design-interview-guide/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/camera4/iphone-4-camera-look.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/camera4/save-original-photo.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/deeptext/text-behind-person-iphone.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/momo-pour/lesson.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/soundmory-lite/compare.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lemontealabs.com/zh/soundmory/find-a-phrase.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

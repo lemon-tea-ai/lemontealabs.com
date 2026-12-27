@@ -273,3 +273,19 @@ li { border-top: 1px solid var(--rule); }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+/* Keep the language switch alongside the existing lesson navigation. */
+@media (max-width: 27rem) {
+  header nav { gap: .65rem; }
+}
+@media (max-width: 22rem) {
+  header nav { flex-basis: 100%; justify-content: space-between; }
+}
+html:lang(zh-Hans) h1, html:lang(zh-Hans) h2 {
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+html:lang(zh-Hans) h1 { font-size: clamp(2.35rem, 6.1vw, 4.4rem); }
+html:lang(zh-Hans) h1 em { font-style: normal; }
+html:lang(zh-Hans) .step { line-height: 1.58; }

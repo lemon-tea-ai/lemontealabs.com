@@ -1,8 +1,6 @@
 (() => {
   const lang = document.getElementById('language');
   const filters = document.getElementById('filters');
-  const lite = document.getElementById('lite');
-  const liteEN = lite?.href;
   const apps = Array.from(document.querySelectorAll('#list li'));
   const buttons = Array.from(document.querySelectorAll('#filters button'));
   const count = document.getElementById('count');
@@ -24,7 +22,6 @@
     lang.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
     if (filters) {
       filters.setAttribute('aria-label', zh ? '按类别筛选应用' : 'Filter apps');
-      lite.href = zh ? liteEN.replace('watch-guide.html','watch-guide-zh.html') : liteEN;
       document.querySelectorAll('[data-product]').forEach(a => {
         a.href = (zh ? '/zh/' : '/') + a.dataset.product + '/';
       });
@@ -35,7 +32,16 @@
       a.href = (/^https?:$/.test(location.protocol) ? '/' : 'index.html') + (zh ? '?lang=zh' : '') + a.dataset.home;
     });
   };
-  lang.addEventListener('click', () => setChinese(document.documentElement.lang === 'en'));
+  lang.addEventListener('click', () => {
+    const zh = document.documentElement.lang === 'en';
+    setChinese(zh);
+    if (filters && /^https?:$/.test(location.protocol)) {
+      const url = new URL(location.href);
+      if (zh) url.searchParams.set('lang', 'zh');
+      else url.searchParams.delete('lang');
+      history.replaceState(history.state, '', url);
+    }
+  });
   setChinese(new URLSearchParams(location.search).get('lang') === 'zh');
   lang.hidden = false;
 })();

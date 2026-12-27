@@ -1,0 +1,160 @@
+/* SelfieGlow 2.0.1, GlowPreset.freeLights. The swatches use the app's full-strength sRGB values. */
+.lesson {
+  --white: #ffffff;
+  --warm: #ffefe0;
+  --cool: #e0edff;
+  --off: #000000;
+  --tone: var(--white);
+  --level: 1;
+}
+.lesson:has([value=warm]:checked), .lesson[data-tone=warm] { --tone: var(--warm) }
+.lesson:has([value=cool]:checked), .lesson[data-tone=cool] { --tone: var(--cool) }
+.lesson:has([value=off]:checked), .lesson[data-tone=off] { --tone: var(--off) }
+.article main { width: min(88%,68rem); padding-block: .4rem 3.5rem }
+.article article { width: 100% }
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(19rem,40%);
+  gap: 5%;
+  align-items: center;
+  background: #fff5ec;
+  border-radius: 2rem;
+  padding: clamp(1.8rem,4vw,3.5rem);
+  scroll-margin-block-start: 1rem;
+}
+.article .lesson h1 { font-size: clamp(2.4rem,4.5vw,4.1rem); line-height: 1.055; letter-spacing: -.04em }
+.lesson .lead { margin: 1.1rem 0 .85rem; line-height: 1.48; font-size: clamp(1.08rem,1.65vw,1.28rem) }
+.lesson .fine { color: #544b49; font-size: .98rem; line-height: 1.5; margin: 0 }
+.article .lesson :is(button,input) { font: inherit; cursor: pointer; touch-action: manipulation }
+.lesson [hidden], .light-screen:not([open]) { display: none }
+.lamp-body { background: #1b191e; color: #fff; border-radius: 1.6rem; padding: .6rem; min-width: 0 }
+.light-pane { position: relative; isolation: isolate; background: #000; color: #fff }
+.light-pane::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tone); opacity: var(--level); border-radius: inherit }
+.light-sample {
+  display: grid;
+  place-items: center;
+  min-height: clamp(9rem,15vw,13rem);
+  padding: 1rem;
+  border-radius: 1.1rem;
+}
+.article .lesson .light-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: .7rem 1rem;
+  background: #1b191e;
+  color: #fff;
+  border: 1px solid #ffffffab;
+  border-radius: 2rem;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.article .lesson .light-action[hidden] { display: none }
+.light-action svg { flex: none }
+.light-action:focus-visible { outline: .2rem solid #754dd6; box-shadow: 0 0 0 .28rem #fff; outline-offset: .25rem }
+.light-controls { width: 100%; padding: 1rem .6rem .1rem; background: #1b191e; color: #fff; border-radius: 1rem }
+.light-controls .lights { margin: 0; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .45rem }
+.light-controls .lights label { min-width: 0; min-height: 3rem; font-size: .95rem; text-align: center; line-height: 1.3; padding: .42rem 0 }
+.light-controls .lights input { width: 2.1rem; height: 2.1rem; max-width: 78%; color: #16151a }
+.light-controls [value=white] { background: var(--white) }
+.light-controls .lights [value=warm] { background: var(--warm) }
+.light-controls .lights [value=cool] { background: var(--cool) }
+.light-controls .lights [value=off] { background: var(--off); color: #fff; border: 1px solid #aaaaaf }
+.light-controls .lights input:focus-visible { outline: 3px solid #d5c0ff; outline-offset: .47rem }
+.light-level {
+  font-size: .96rem;
+  line-height: 1.3;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .375rem 1rem;
+  padding: .55rem .45rem 0;
+}
+.light-level input { width: 100%; min-height: 2.75rem; grid-column: 1 / -1; margin: 0; accent-color: white }
+.light-level input:disabled { cursor: default }
+.light-level input:focus-visible { outline-color: #d5c0ff; outline-offset: .12rem }
+.light-level output { font-variant-numeric: tabular-nums }
+.light-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+html:has(.light-screen[open]) { overflow: hidden }
+.light-screen[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: max(.75rem,env(safe-area-inset-top)) max(.85rem,env(safe-area-inset-right))
+           max(1rem,env(safe-area-inset-bottom)) max(.85rem,env(safe-area-inset-left));
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.light-screen::backdrop { background: #000 }
+.light-screen .light-action { justify-self: end }
+.light-screen .light-controls {
+  align-self: end;
+  justify-self: center;
+  width: min(100%,23rem);
+  max-height: calc(100% - .7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  border: 1px solid #ffffff60;
+  border-radius: 1.35rem;
+  padding-inline: 1rem;
+}
+.lesson .alternate { margin-block: .8rem; line-height: 1.5; font-size: 1rem }
+.steps { max-width: 41rem; margin-inline: auto }
+.shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.4rem; margin: 1.5rem auto 2.2rem }
+.shortcuts a, .try-again { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: 1rem }
+.steps h2 { line-height: 1.22; letter-spacing: -.025em; scroll-margin-top: 1.25rem }
+.steps dl { margin: 1.4rem 0 }
+.steps dd { margin: .1rem 0 0 2.1rem }
+.steps ol { padding-inline-start: 1.4rem; margin-block: .7rem }
+.steps li { padding-inline-start: .18rem; margin-top: .7rem }
+.steps li::marker { font-weight: 670 }
+.shortcuts .download { font-size: 1rem; gap: .6rem; line-height: 1.4; padding-inline: 1rem }
+.shortcuts .download svg { flex: none }
+.steps .glare { border-block: 1px solid #19191d35; margin-top: 2.2rem; padding-bottom: 1rem }
+.glare h2 { margin-top: 1.5rem }
+.camera-demo { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem,35%); gap: 1.5rem; align-items: start }
+.camera-demo figure { margin: 0; width: min(100%,16rem); justify-self: center }
+.camera-demo video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; border-radius: 1rem; background: #171221 }
+.camera-demo figcaption { font-size: .94rem; line-height: 1.48; padding-top: .55rem; color: #46434b }
+@media (max-width: 55rem) {
+  .lesson { display: block; background: none; padding: 0; max-width: 41rem; margin-inline: auto }
+  .article .lesson h1 { font-size: clamp(2.05rem,8.5vw,3.25rem) }
+  .lesson .lead { margin: .9rem 0 .65rem }
+  .lamp-body { max-width: 27rem; margin: 1.2rem auto 0 }
+  .light-sample { min-height: 7rem }
+  .shortcuts { max-width: 27rem; gap: .4rem 1rem; margin-top: 1.2rem }
+  .shortcuts .download { width: 100% }
+}
+@media (max-width: 37rem) {
+  .camera-demo { grid-template-columns: minmax(0,1fr); gap: 1.4rem }
+  .camera-demo figure { width: min(100%,17rem) }
+}
+@media (max-width: 23rem) {
+  .light-controls .lights label { font-size: .86rem }
+  .shortcuts a, .shortcuts .download { font-size: .94rem }
+  .shortcuts .download { padding-inline: .45rem }
+  .light-controls, .light-screen .light-controls { padding-inline: .3rem }
+  .article .lesson .light-action { font-size: .96rem; padding-inline: .75rem }
+}
+@media (max-height: 24rem) and (orientation: landscape) {
+  .light-screen[open] { padding-block: .5rem }
+  .light-screen .light-controls { width: min(100%,37rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: center }
+}
+@media (forced-colors: active) {
+  .light-controls .lights input { appearance: auto }
+  .light-controls .lights input:checked::after { display: none }
+  .light-pane::before { forced-color-adjust: none }
+  .light-action { border: 2px solid ButtonText }
+}

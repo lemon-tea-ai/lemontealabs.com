@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反欺诈系统设计面试题，10 万笔交易如何选出 500 笔复核？ | AI ML Prep</title>
+  <meta name="description" content="用一道反欺诈面试题练习排序和评估。算清 500 个复核名额下的查准率与召回率，再回答标签延迟 30 天、名额减至 250 时该怎么办。">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="canonical" href="https://lemontealabs.com/zh/ai-ml-prep/fraud-review-queue/">
+  <link rel="alternate" hreflang="en" href="https://lemontealabs.com/ai-ml-prep/fraud-review-queue/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lemontealabs.com/zh/ai-ml-prep/fraud-review-queue/">
+  <link rel="alternate" hreflang="x-default" href="https://lemontealabs.com/ai-ml-prep/fraud-review-queue/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI ML Prep">
+  <meta property="og:title" content="反欺诈系统设计面试题，10 万笔交易如何选出 500 笔复核？ | AI ML Prep">
+  <meta property="og:description" content="用一道反欺诈面试题练习排序和评估。算清 500 个复核名额下的查准率与召回率，再回答标签延迟 30 天、名额减至 250 时该怎么办。">
+  <meta property="og:url" content="https://lemontealabs.com/zh/ai-ml-prep/fraud-review-queue/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://lemontealabs.com/ai-ml-prep/assets/queue-notes-1280.webp">
+  <meta property="og:image:alt" content="手绘示意图，从 10 万笔交易中选出 500 笔进行人工复核">
+  <link rel="icon" href="/ai-ml-prep/assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="/ai-ml-prep/fieldnotes.css?v=guide2">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "每天 10 万笔交易，先查哪 500 笔？",
+      "description": "用一道反欺诈面试题练习排序和评估。算清 500 个复核名额下的查准率与召回率，再回答标签延迟 30 天、名额减至 250 时该怎么办。",
+      "inLanguage": "zh-Hans",
+      "mainEntityOfPage": "https://lemontealabs.com/zh/ai-ml-prep/fraud-review-queue/",
+      "author": {
+        "@type": "Organization",
+        "name": "AI ML Prep",
+        "url": "https://lemontealabs.com/ai-ml-prep/practice.html"
+      },
+      "citation": [
+        "https://dalpozz.github.io/static/pdf/TNNLS_2017.pdf",
+        "https://doi.org/10.1371/journal.pone.0118432"
+      ]
+    }
+  </script>
+</head>
+<body class="guide-page">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="shell">
+    <header class="masthead" id="top">
+      <a class="brand" href="../"><img width="120" height="120" src="/ai-ml-prep/assets/app-icon.png" alt="">AI ML Prep</a>
+      <nav aria-label="主导航">
+        <a href="../ml-system-design-interview-guide/">答题提纲</a>
+        <a class="support-nav" href="/ai-ml-prep/support/" hreflang="en">支持（英文）</a>
+        <a class="guide-switch" href="/ai-ml-prep/fraud-review-queue/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a class="store" href="https://apps.apple.com/app/apple-store/id6760281969?pt=127458887&amp;ct=mlFraudWeb&amp;mt=8">获取英文版 App <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </header>
+    <main id="main" class="article"><article>
+      <h1>每天 10 万笔交易，先查哪 500 笔？</h1>
+      <p class="intro">先按风险分从高到低选出 500 笔，作为比较起点。换一种排序时，让两种方案在同一天各选 500 笔。分别看查出了多少笔欺诈、漏掉多少笔，以及及时干预能挽回多少钱。</p>
+      <p>这道题来自 AI ML Prep 的免费五分钟练习。下文的交易量和命中数都是面试假设。</p>
+
+      <section id="prompt">
+        <h2>先问清楚，谁来做决定？</h2>
+        <p>支付团队每天处理 10 万笔交易，约 200 笔最终会确认为欺诈。每笔都有风险分，调查员每天只能复核 500 笔，30 天后才能拿到确认结果。假设每天集中选一次，你会把哪 500 笔交给调查员？</p>
+      </section>
+
+      <section id="rank">
+        <h2>风险分最高的就该先查吗？</h2>
+        <p>如果每笔复核耗时相近，能挽回的损失也差不多，就先按风险分排序。再问面试官，等调查员开始处理时，还来得及阻止损失吗？</p>
+        <p>有些交易风险略低，却能挽回更多损失。如果模型给出的欺诈概率已经校准，可以用欺诈概率乘以可挽回金额，再乘以发生欺诈时干预成功的概率，再减去复核成本与打扰正常客户的代价。</p>
+        <p>如果复核耗时差别也很大，可以试着按每分钟的预期净收益排序。用同一批历史交易、同样多的调查员工时，重算两种排序各能挽回多少钱。</p>
+      </section>
+
+      <section id="metrics">
+        <h2>查出 120 笔，算好还是不好？</h2>
+        <p>30 天后，假设当天共确认了 200 笔欺诈，其中 120 笔进了复核队列。查准率看送审的 500 笔中有多少属于欺诈。召回率看全部 200 笔欺诈里有多少进了队列。</p>
+        <table>
+          <caption>同一天，500 个复核名额</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col">计算</th><th scope="col">结果</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">查准率</th><td>120 ÷ 500</td><td>24%</td></tr>
+            <tr><th scope="row">召回率</th><td>120 ÷ 200</td><td>60%</td></tr>
+            <tr><th scope="row">误报</th><td>500 − 120</td><td>380 笔</td></tr>
+            <tr><th scope="row">漏报</th><td>200 − 120</td><td>80 笔</td></tr>
+          </tbody>
+        </table>
+        <p>380 笔误报占用了复核时间，80 笔漏报没有进入队列。要估算实际挽回的损失，还得知道每笔能追回多少钱、干预有没有奏效。</p>
+      </section>
+
+      <section id="feedback">
+        <h2>结果要等 30 天，明天先看什么？</h2>
+        <p>先看每天送审多少笔、排队多久、哪些特征缺失、分数分布有没有突变。调查员只看到被挑中的交易，单凭他们的即时反馈算不出整体召回率。</p>
+        <p>等 30 天后，把同一天的入队和未入队交易放在一起评估。如果队列外的结果仍有缺口，就在未入队的交易中随机抽查一部分，用样本中的欺诈比例估计漏报数量。</p>
+      </section>
+
+      <section id="half-capacity">
+        <h2>明天只能查 250 笔，指标会减半吗？</h2>
+        <p>保持排序不变，把截止位置从第 500 名移到第 250 名。先数清原先命中的 120 笔里，有多少排在前 250 名。直接把 120 除以二，相当于假设两半各命中一半。</p>
+        <p>假设前 250 名命中 90 笔，查准率就是 <strong>90 ÷ 250 = 36%</strong>，召回率是 <strong>90 ÷ 200 = 45%</strong>。少查 250 笔，漏报从 80 笔增到 110 笔，多漏了 30 笔。要判断这个代价是否值得，还得用多天已有完整结果的交易重算。</p>
+      </section>
+
+      <h2>再答一遍</h2>
+      <p>请用一句话说出谁在做决定，再解释两个分母、30 天的等待期，以及什么证据会让你改变排序。可以<a href="/ai-ml-prep/practice.html#practice" hreflang="en">写一份回答提纲（英文练习）</a>，也可以按<a href="../ml-system-design-interview-guide/">五分钟面试提纲</a>重新讲一遍。</p>
+      <aside class="sources" aria-label="参考资料">
+        <h2>参考资料</h2>
+        <ul>
+          <li>Dal Pozzolo 等人的<a href="https://dalpozz.github.io/static/pdf/TNNLS_2017.pdf" hreflang="en">信用卡欺诈检测研究</a>讨论了复核能力有限和标签延迟的问题。</li>
+          <li>Saito 与 Rehmsmeier 的<a href="https://doi.org/10.1371/journal.pone.0118432" hreflang="en">查准率与召回率曲线研究</a>讨论了类别不平衡时如何评估分类器。</li>
+        </ul>
+      </aside>
+    </article></main>
+    <footer>
+      <a class="footer-name" href="../">AI ML Prep</a>
+      <nav aria-label="英文支持与法律条款"><a href="/ai-ml-prep/support/" hreflang="en">支持</a><a href="/ai-ml-prep/privacy/" hreflang="en">隐私政策</a><a href="/ai-ml-prep/terms/" hreflang="en">使用条款</a></nav>
+    </footer>
+  </div>
+</body>
+</html>

@@ -142,3 +142,36 @@ footer nav a { padding: .55rem 0; }
   footer nav { gap: .8rem; }
   footer .wordmark { padding-block: .4rem; }
 }
+
+/* Preserve the editorial layout while leaving room for Chinese type. */
+:root:lang(zh) {
+  --serif: "STIX Two Text", "Songti SC", "Noto Serif CJK SC", serif;
+  --sans: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.guide-intro:lang(zh) h1 {
+  max-width: none;
+  font-size: clamp(1.94rem, 4.6vw, 4.6rem);
+  line-height: 1.21;
+  letter-spacing: -.025em;
+}
+.guide-intro:lang(zh) h1 span { display: block; }
+.guide-intro:lang(zh) p, .instructions:lang(zh), .examples:lang(zh) figcaption {
+  font-family: var(--sans);
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.guide-intro:lang(zh) p { max-width: 39em; font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+.instructions:lang(zh) { max-width: 37em; font-size: clamp(1.05rem, 1.32vw, 1.25rem); }
+.instructions:lang(zh) h2 { font: 600 clamp(1.65rem, 2.5vw, 2.65rem)/1.32 var(--serif); letter-spacing: -.02em; }
+.instructions:lang(zh) h3 { line-height: 1.4; letter-spacing: 0; margin-bottom: .25em; }
+.examples:lang(zh) figcaption { font-size: clamp(.94rem, 1.15vw, 1.15rem); font-style: normal; }
+@media (max-width: 460px) {
+  .masthead .guide-nav [aria-current] { display: none; }
+  .masthead .guide-nav { gap: .8rem; }
+}
+@media (max-width: 360px) {
+  .guide-intro:lang(zh) h1 { font-size: 1.78rem; }
+  .masthead:has(.guide-nav) { gap: .5rem; }
+  .masthead .guide-nav { gap: .6rem; }
+  .masthead .guide-nav .store { padding-inline: .65em; }
+}

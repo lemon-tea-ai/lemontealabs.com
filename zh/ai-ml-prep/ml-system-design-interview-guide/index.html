@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器学习系统设计面试题怎么答？五分钟练习 | AI ML Prep</title>
+  <meta name="description" content="用交易复核队列练习机器学习系统设计面试。每分钟回答一个问题，从业务决定、基准方案和评估指标，讲到上线过程与名额减半后的取舍。">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="canonical" href="https://lemontealabs.com/zh/ai-ml-prep/ml-system-design-interview-guide/">
+  <link rel="alternate" hreflang="en" href="https://lemontealabs.com/ai-ml-prep/ml-system-design-interview-guide/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lemontealabs.com/zh/ai-ml-prep/ml-system-design-interview-guide/">
+  <link rel="alternate" hreflang="x-default" href="https://lemontealabs.com/ai-ml-prep/ml-system-design-interview-guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI ML Prep">
+  <meta property="og:title" content="机器学习系统设计面试题怎么答？五分钟练习 | AI ML Prep">
+  <meta property="og:description" content="用交易复核队列练习机器学习系统设计面试。每分钟回答一个问题，从业务决定、基准方案和评估指标，讲到上线过程与名额减半后的取舍。">
+  <meta property="og:url" content="https://lemontealabs.com/zh/ai-ml-prep/ml-system-design-interview-guide/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://lemontealabs.com/ai-ml-prep/assets/queue-notes-1280.webp">
+  <meta property="og:image:alt" content="手绘示意图，从 10 万笔交易中选出 500 笔进行人工复核">
+  <link rel="icon" href="/ai-ml-prep/assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="/ai-ml-prep/fieldnotes.css?v=guide2">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "五分钟讲清一道机器学习系统设计题",
+      "description": "用交易复核队列练习机器学习系统设计面试。每分钟回答一个问题，从业务决定、基准方案和评估指标，讲到上线过程与名额减半后的取舍。",
+      "inLanguage": "zh-Hans",
+      "mainEntityOfPage": "https://lemontealabs.com/zh/ai-ml-prep/ml-system-design-interview-guide/",
+      "author": {
+        "@type": "Organization",
+        "name": "AI ML Prep",
+        "url": "https://lemontealabs.com/ai-ml-prep/practice.html"
+      },
+      "citation": [
+        "https://developers.google.com/machine-learning/guides/rules-of-ml"
+      ]
+    }
+  </script>
+</head>
+<body class="guide-page">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="shell">
+    <header class="masthead" id="top">
+      <a class="brand" href="../"><img width="120" height="120" src="/ai-ml-prep/assets/app-icon.png" alt="">AI ML Prep</a>
+      <nav aria-label="主导航">
+        <a href="../fraud-review-queue/">复核案例</a>
+        <a class="support-nav" href="/ai-ml-prep/support/" hreflang="en">支持（英文）</a>
+        <a class="guide-switch" href="/ai-ml-prep/ml-system-design-interview-guide/" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a class="store" href="https://apps.apple.com/app/apple-store/id6760281969?pt=127458887&amp;ct=mlDesignWeb&amp;mt=8">获取英文版 App <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </header>
+    <main id="main" class="article"><article>
+      <h1>五分钟讲清一道机器学习系统设计题</h1>
+      <p class="intro">先说清楚谁要做什么决定，手上有什么限制。给出一个能实际执行的简单方案，解释怎样判断它好不好。最后改一个条件，看哪些结论需要重算。</p>
+      <p>用 AI ML Prep 的交易复核题练习。给自己五分钟，每分钟回答一个问题。可以说出来，也可以在纸上画出一笔交易的去向。</p>
+
+      <section id="frame">
+        <h2>第一分钟，模型要帮谁做决定？</h2>
+        <p>听到「设计一个反欺诈系统」，先确认目标。是当场拦截付款、提醒客户，还是决定哪些交易值得人工复核？</p>
+        <p>面试官选定人工复核后，可以先说「调查员今天只能查 500 笔，我要从 10 万笔交易里选出这 500 笔。」再问何时选、多久后才能知道哪笔确实是欺诈。</p>
+      </section>
+
+      <section id="baseline">
+        <h2>第二分钟，最简单的方案是什么？</h2>
+        <p>每笔交易已有风险分。每天按分数从高到低排一次，送审前 500 笔。用历史数据重算时，只能用当时已经拿到的信息。</p>
+        <p>如果漏掉一笔大额欺诈的代价格外高，就再试一版按预期可挽回损失排序的方案，比较两者在相同复核名额下的结果。</p>
+      </section>
+
+      <section id="evaluate">
+        <h2>第三分钟，指标的分母是什么？</h2>
+        <p>假设当天有 200 笔欺诈，送审的 500 笔中有 120 笔命中。调查员关心查准率，120 ÷ 500 = 24%。团队还要看召回率，120 ÷ 200 = 60%。</p>
+        <p>确认结果要等 30 天。比较两套方案时，选同一批未用于训练、且结果已齐的后续交易日，每天都给 500 个名额。只看已送审的交易会漏掉队列外的欺诈。</p>
+      </section>
+
+      <section id="operate">
+        <h2>第四分钟，系统上线后，一笔交易怎么走？</h2>
+        <p>沿着一笔交易讲一遍。系统取到当时的特征，计算风险分，排队送审，最后等到确认结果。如果某项特征晚到，就用预先约定的备用规则，并记下当时用的规则和版本，方便日后重算。</p>
+        <p>当天观察队列长度和等待时间。确认结果到齐后，按日期和受影响的交易类型分别核对表现。</p>
+      </section>
+
+      <section id="tradeoff">
+        <h2>第五分钟，名额减半怎么办？</h2>
+        <p>排序先不变，今天只选前 250 笔。要重新算查准率和召回率，得先知道这 250 笔里有多少笔欺诈。原来前 500 笔的命中数不足以回答这个问题。</p>
+        <p>换成音乐推荐题也能沿用这个思路。听众只看到 10 首歌，哪首值得占一个位置？听多久才算喜欢？刚上线、还没有播放记录的新歌怎么办？</p>
+      </section>
+
+      <h2>用自己的话再讲一遍</h2>
+      <p>先<a href="/ai-ml-prep/practice.html#practice" hreflang="en">写下你的方案（英文练习）</a>，再看<a href="../fraud-review-queue/#half-capacity">前 250 笔命中 90 笔时怎么算</a>，检查你会怎样解释多漏掉的交易。</p>
+      <aside class="sources" aria-label="延伸阅读">
+        <p>关于简单的基准方案和上线后的指标，可以阅读 Google 的<a href="https://developers.google.com/machine-learning/guides/rules-of-ml" hreflang="en" lang="en">Rules of Machine Learning</a>。</p>
+      </aside>
+    </article></main>
+    <footer>
+      <a class="footer-name" href="../">AI ML Prep</a>
+      <nav aria-label="英文支持与法律条款"><a href="/ai-ml-prep/support/" hreflang="en">支持</a><a href="/ai-ml-prep/privacy/" hreflang="en">隐私政策</a><a href="/ai-ml-prep/terms/" hreflang="en">使用条款</a></nav>
+    </footer>
+  </div>
+</body>
+</html>

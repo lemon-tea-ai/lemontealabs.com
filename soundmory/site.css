@@ -79,7 +79,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, video:focus-visible,
 .backstory h2 { font-size: clamp(2.8rem, 4.65vw, 4.9rem); font-weight: 400; line-height: 1.04; letter-spacing: -.035em; -webkit-text-stroke: .013em currentColor; }
 .backstory-copy p { margin-top: .6em; font-size: clamp(1.16rem, 1.86vw, 1.98rem); max-width: 24em; }
 .passage { padding: clamp(1.2rem, 1.6vw, 1.8rem) clamp(1.4rem, 2.3vw, 2.5rem) clamp(1.3rem, 2.6vw, 2.75rem); background: var(--paper-card); border: 1px solid #e7dfd2; border-radius: 1.3rem; box-shadow: 0 2px 3px rgb(74 52 24 / .1); }
-.note-head { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: 1.15rem; }
+.note-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: 1.15rem; }
 .note-head h3 { font: bold clamp(1.35rem, 1.8vw, 1.9rem)/1.2 Georgia, serif; letter-spacing: -.035em; margin: 0; }
 .copy-button { display: inline-flex; align-items: center; justify-content: end; gap: .45rem; min-height: 44px; background: transparent; border: 0; padding: 0; white-space: nowrap; font-size: clamp(.9rem, 1.15vw, 1.22rem); }
 .copy-button:hover { text-decoration: underline; }
@@ -157,4 +157,51 @@ mark { color: inherit; background: #ffcb89; border-radius: .15em; padding-inline
 }
 @media (prefers-reduced-motion: no-preference) {
   .store-button { transition: background .16s; }
+}
+
+/* The original sample, with one-tap example searches in either language. */
+.phrase-guide .masthead, .phrase-guide .masthead nav, .phrase-guide .footer nav { flex-wrap: wrap; }
+.phrase-guide .masthead nav { gap: .35rem clamp(1rem, 2vw, 2rem); }
+.phrase-guide .masthead nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.phrase-guide .reading { overflow-wrap: anywhere; }
+.phrase-guide .guide-demo { margin-block: 1.5em; }
+.phrase-guide .guide-demo h2 { margin-bottom: .3em; scroll-margin-block-start: 1rem; }
+.phrase-guide .sample-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sample-picks { display: flex; flex-wrap: wrap; column-gap: 1.15rem; }
+.sample-picks button { background: none; border: 0; padding: 0; min-height: 44px; font-size: 1rem; }
+.sample-picks span { text-decoration: underline; text-underline-offset: .2em; }
+.sample-picks button:hover span { text-decoration-thickness: 2px; }
+.guide-demo .search-status { margin: .2rem 0 .35rem; }
+.guide-demo .search-status:empty { margin: 0; }
+.recording-steps { padding-left: 1.45em; }
+.recording-steps li + li { margin-top: .9em; }
+:lang(zh-Hans) .phrase-guide .reading { line-height: 1.75; }
+:lang(zh-Hans) .phrase-guide .reading :is(h1,h2) {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.22;
+  -webkit-text-stroke: 0;
+  text-wrap: balance;
+}
+:lang(zh-Hans) .phrase-guide .reading h1 { font-size: clamp(2rem, 4.8vw, 3.6rem); }
+:lang(zh-Hans) .phrase-guide .reading h2 { font-size: clamp(1.45rem, 3.3vw, 2.2rem); }
+:lang(zh-Hans) .phrase-guide .reading .dek { letter-spacing: 0; line-height: 1.65; }
+@media (max-width: 490px) {
+  .phrase-guide .masthead { gap: .15rem 1rem; }
+  .phrase-guide .masthead nav { gap: .25rem .9rem; }
+  .phrase-guide:lang(en) .reading h1 { font-size: clamp(2.65rem, 11.6vw, 3.4rem); }
+  .phrase-guide .reading { margin-top: 1.5rem; }
+  .phrase-guide .reading .dek { font-size: 1.08em; }
+  .phrase-guide .footer nav { row-gap: .5rem; }
 }

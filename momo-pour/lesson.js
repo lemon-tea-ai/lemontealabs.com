@@ -1,5 +1,8 @@
 // Without this enhancement the three links open the exact same silent clips.
 (() => {
+  const zh = document.documentElement.lang === 'zh-Hans';
+  const playFull = zh ? '播放完整示范' : 'Play full lesson';
+  const silent = zh ? '游戏内示范 · 无声' : 'Silent in-game lesson';
   const video = document.querySelector('#pour');
   const poster = document.querySelector('.still');
   const play = document.querySelector('.play');
@@ -10,7 +13,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const full = {
     src: video.getAttribute('src'), picture: poster.getAttribute('src'),
-    title: 'Full lesson', alt: poster.alt, description: 'steps'
+    title: zh ? '完整示范' : 'Full lesson', alt: poster.alt, description: 'steps'
   };
   const clips = [...document.querySelectorAll('.step')].map(link => {
     const image = link.querySelector('img');
@@ -46,16 +49,24 @@
     poster.hidden = !frozen;
     play.hidden = frozen || start;
     all.hidden = fullLength;
-    all.textContent = frozen ? 'Show finished cup' : 'Play full lesson';
-    status.textContent = fullLength ? (frozen ? 'Finished cat latte' : 'Silent in-game lesson') : clip.title;
+    all.textContent = frozen ? (zh ? '查看成品' : 'Show finished cup') : playFull;
+    all.setAttribute('aria-controls', frozen ? 'cup' : 'pour');
+    const finished = zh ? '猫咪拉花成品' : 'Finished cat latte';
+    status.textContent = fullLength ? (frozen ? finished : silent) : clip.title;
     error.hidden = true;
 
     for (const step of clips) {
       const selected = clip === step;
       if (selected) step.button.setAttribute('aria-current', 'step');
       else step.button.removeAttribute('aria-current');
-      const action = frozen ? 'Show' : selected ? 'Replay' : 'Play';
-      step.button.setAttribute('aria-label', action + ' step ' + step.title);
+      if (zh) {
+        const action = frozen ? '查看' : selected ? '重播' : '播放';
+        const [number, name] = step.title.split('. ');
+        step.button.setAttribute('aria-label', action + '第 ' + number + ' 步，' + name);
+      } else {
+        const action = frozen ? 'Show' : selected ? 'Replay' : 'Play';
+        step.button.setAttribute('aria-label', action + ' step ' + step.title);
+      }
       step.button.setAttribute('aria-controls', frozen ? 'cup' : 'pour');
     }
 
@@ -68,14 +79,16 @@
       }
     } else {
       video.poster = clip.picture;
-      video.setAttribute('aria-label', clip.title + ', silent in-game lesson');
+      video.setAttribute('aria-label', clip.title + (zh ? '，游戏内无声示范' : ', silent in-game lesson'));
       video.setAttribute('aria-describedby', clip.description);
       if (clip !== previous || video.getAttribute('src') !== clip.src || video.error) {
         video.src = clip.src;
       } else if (start && video.readyState >= 1) {
         video.currentTime = 0;
       }
-      document.querySelector('#play-label').textContent = fullLength ? 'Play full lesson' : 'Play step ' + clip.title.split('.')[0];
+      const number = clip.title.split('.')[0];
+      const playStep = zh ? '播放第 ' + number + ' 步' : 'Play step ' + number;
+      document.querySelector('#play-label').textContent = fullLength ? playFull : playStep;
       document.querySelector('.time').hidden = !fullLength;
       if (start) {
         video.play().catch(reason => {

@@ -104,3 +104,34 @@ footer { padding-block: 18px 28px; }
   .store { padding-inline: .45em; }
   .actions { gap: 14px; }
 }
+
+/* The two field guides share navigation and keep each translation on its own URL. */
+.guide-page .masthead, .guide-page footer, .guide-page nav { flex-wrap: wrap; }
+.guide-page .masthead nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.guide-page .store { gap: .2em; }
+.guide-page .article { overflow-wrap: anywhere; }
+.guide-page .article td:last-child { white-space: nowrap; }
+.guide-page:lang(zh-Hans) .article { line-break: strict; }
+.guide-page:lang(zh-Hans) .article :is(h1,h2) {
+  font-family: var(--sans);
+  letter-spacing: -.025em;
+  font-weight: 650;
+  line-height: 1.26;
+  text-wrap: balance;
+}
+.guide-page:lang(zh-Hans) .article h1 { font-size: clamp(2rem, 4.35vw, 3.75rem); }
+.guide-page:lang(zh-Hans) .article h2 { font-size: clamp(1.42rem, 2.28vw, 2.1rem); }
+.guide-page:lang(zh-Hans) .article :is(p,li) { line-height: 1.8; }
+.guide-page:lang(zh-Hans) .article .intro { line-height: 1.65; }
+.guide-page:lang(zh-Hans) .article table { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .guide-page .masthead nav .support-nav { display: none; }
+}
+@media (max-width: 430px) {
+  .guide-page .masthead { padding-block: .7rem; }
+  .guide-page .masthead nav { flex: 1 0 100%; justify-content: space-between; }
+  .guide-page .masthead nav a { white-space: normal; }
+  .guide-page .article td, .guide-page .article th { padding-inline: .22em; font-size: 1rem; }
+  .guide-page .brand img { display: block; }
+  .guide-page .brand { gap: .45rem; }
+}

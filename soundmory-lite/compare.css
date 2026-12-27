@@ -1,0 +1,60 @@
+.lead { background:var(--paper) }
+.lead .wrap,.choices,.answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9% }
+.lead .wrap { padding-block:clamp(36px,5.4vw,70px); align-items:center }
+.lead h1 { font-size:clamp(42px,5.62vw,72px); text-wrap:balance; line-height:1.02 }
+html[lang=zh-Hans] .lead h1 { font-size:clamp(34px,4.7vw,60px); line-height:1.14 }
+.lead p { font-size:clamp(20px,2.13vw,27px); line-height:1.43; letter-spacing:-.02em; text-wrap:pretty }
+.choices,.answers { padding-block:clamp(36px,4.4vw,58px) }
+.choices section { display:flex; flex-direction:column; align-items:flex-start }
+.choices h2 a { display:flex; align-items:center; gap:.46em }
+.choices h2 img { width:2em; height:auto; border-radius:22% }
+.choices h2,html[lang=zh-Hans] .choices h2 { font:700 clamp(22px,2.55vw,32px)/1.16 var(--sans); letter-spacing:-.04em }
+.choices h3 { font:700 clamp(25px,2.75vw,36px)/1.15 var(--serif); margin-top:.84em; letter-spacing:-.033em; text-wrap:balance }
+.choices p,.answers p { font-size:clamp(17px,1.58vw,20px); line-height:1.5; margin-top:.65em; text-wrap:pretty }
+.sample,.policies a { color:#19593b; text-decoration:underline; text-underline-offset:.19em; font-weight:600; min-height:44px; display:inline-flex; align-items:center; gap:.35em }
+.sample { margin-top:auto; padding-block:.78em; font-size:clamp(17px,1.56vw,20px) }
+.store { display:inline-flex; align-items:center; min-height:46px; font-size:17px; font-weight:600; background:var(--ink); color:var(--page); padding:12px 22px; border-radius:99px; margin-top:9px }
+.store:hover { background:#19593b }
+.choices h2 a:hover,footer a:hover { color:#19593b }
+.sample:hover,.policies a:hover { text-decoration-thickness:2px }
+.features { border-block:1px solid var(--ink); padding-block:clamp(30px,4vw,48px) }
+.features h2,.answers h2 { font-size:clamp(32px,3.5vw,45px); line-height:1.09; text-wrap:balance; letter-spacing:-.04em }
+html[lang=zh-Hans] :is(.features,.answers) h2 { font-size:clamp(24px,2.76vw,36px); line-height:1.3 }
+html[lang=zh-Hans] .choices h3 { font-family:var(--sans); font-size:clamp(21px,2.12vw,28px); line-height:1.32 }
+html[lang=zh-Hans] main p { line-height:1.65; letter-spacing:0 }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:clamp(16px,1.54vw,20px); line-height:1.46; margin-top:20px; table-layout:fixed; overflow-wrap:anywhere }
+th,td { padding:16px 3% 16px 0; vertical-align:top; border-bottom:1px solid #bfbdb6 }
+th:first-child { width:21% }
+tr > :last-child { padding-right:0 }
+thead th { border-color:#52514f }
+.asof { margin-top:18px; color:var(--muted); line-height:1.5; font-size:15px }
+.policies { display:flex; flex-wrap:wrap; gap:0 18px; align-items:center }
+footer { border-top:1px solid var(--ink) }
+@media (max-width:810px) {
+  .lead .wrap,.choices,.answers { column-gap:5% }
+  .wrap,header .wrap { width:90% }
+}
+@media (max-width:710px) {
+  .lead .wrap,.choices,.answers { grid-template-columns:minmax(0,1fr); gap:22px }
+  .lead h1 { font-size:clamp(39px,10.68vw,64px) }
+  html[lang=zh-Hans] .lead h1 { font-size:clamp(30px,8.8vw,48px) }
+  .lead p { font-size:19px }
+  .choices,.answers { gap:28px; padding-block:30px }
+  .choices section+section,.answers section+section { border-top:1px solid #bfbdb6; padding-top:28px }
+  .choices h2,html[lang=zh-Hans] .choices h2 { font-size:24px }
+  .store { margin-top:5px }
+  table { margin-top:12px; font-size:16px }
+  th,td { padding:13px 0; width:50% }
+  tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:5%; border-bottom:1px solid #bfbdb6 }
+  tr > th,tr > td { display:block; border:none; width:100% }
+  thead tr { border-color:var(--ink) }
+  thead th:first-child { position:absolute; clip-path:inset(50%); width:1px; height:1px; padding:0; overflow:hidden }
+  tbody th:first-child { grid-column:1/-1; width:100%; padding-bottom:0; color:#19593b; font-size:15px }
+  tbody td { padding-top:6px }
+  .asof { font-size:14px }
+}
+@media(max-width:360px) {
+  nav .brand { font-size:16px }
+  footer { font-size:14px }
+  .choices h2,html[lang=zh-Hans] .choices h2 { font-size:22px }
+}
