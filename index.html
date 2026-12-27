@@ -34,9 +34,9 @@
   #about p+p { margin-top:.75em }
   #about p:last-child { font-family:var(--serif); font-style:italic }
   footer { flex-wrap:wrap; column-gap:1.4em }
-  footer .app-info { display:flex; flex-wrap:wrap; column-gap:1.7em }
+  footer .app-info { order:-1; flex-basis:100%; display:flex; flex-wrap:wrap; column-gap:1.7em }
   footer .app-info a { text-decoration:underline; text-underline-offset:.24em; text-decoration-thickness:1px }
-  @media(max-width:800px) { footer .app-info { order:-1; flex-basis:100% } }
+  @media(min-width:801px) { footer .app-info { justify-content:space-between } }
   @media(max-width:760px) { #about { grid-template-columns:1fr; gap:16px } }
   @media(max-width:560px) { nav { gap:2.1vw; font-size:3.6vw } nav .brand { font-size:4.35vw } #language { white-space:nowrap } }
   @media(max-width:359px) { nav a[href="#about"] { display:none } }
@@ -220,6 +220,8 @@
 <footer class="wrap">
   <span>© Lemon Tea Labs</span>
   <div class="app-info">
+    <a href="mailto:support@lemontealabs.com?subject=Lemon%20Tea%20Labs%20support"><span lang="en">Email support</span><span lang="zh-Hans">邮件支持</span></a>
+    <a href="mailto:privacy@lemontealabs.com?subject=Lemon%20Tea%20Labs%20privacy"><span lang="en">Privacy inquiries</span><span lang="zh-Hans">隐私咨询</span></a>
     <a href="/saythen/" hreflang="en"><span lang="en">About SayThen</span><span lang="zh-Hans">了解 SayThen</span></a>
     <a href="/ml-interview-prep/" hreflang="en"><span lang="en">ML Interview Prep · Privacy &amp; support</span><span lang="zh-Hans">ML Interview Prep · 隐私与支持</span></a>
   </div>
